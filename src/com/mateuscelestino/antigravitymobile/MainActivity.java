@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
@@ -33,11 +34,17 @@ import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 public class MainActivity extends Activity implements KeepAliveService.NetworkStateListener {
     private static final String TAG = "AntigravityMainActivity";
     private static final String PREFS_NAME = "antigravity_prefs";
     private static final String KEY_LAST_URL = "last_workspace_url";
-    private static final String DEFAULT_URL = "https://antigravity.google.com/";
+    private static final String KEY_LAST_ACCOUNT_EMAIL = "last_account_email";
+    private static final String KEY_LAST_AUTHUSER = "last_authuser";
+    private static final String DEFAULT_ACCOUNT_EMAIL = "mateusgomes6667@gmail.com";
+    private static final String BASE_URL = "https://antigravity.google.com/";
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -76,8 +83,8 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         configureTouchAndGestures();
 
         if (savedInstanceState == null) {
-            String initialUrl = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                    .getString(KEY_LAST_URL, DEFAULT_URL);
+            String initialUrl = resolveInitialUrl();
+            Log.i(TAG, "Carregando URL inicial com última conta ativa: " + initialUrl);
             webView.loadUrl(initialUrl);
         } else {
             webView.restoreState(savedInstanceState);
@@ -85,6 +92,55 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
 
         startWatchdogLoop();
         startStealthRadioKeepAlive();
+    }
+
+    /**
+     * Determina a URL ideal para inicialização garantindo que:
+     * 1. A conta aberta seja rigorosamente a conta usada por último.
+     * 2. URLs de instâncias mortas sejam descartadas em favor do seletor.
+     */
+    private String resolveInitialUrl() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String lastSavedUrl = prefs.getString(KEY_LAST_URL, null);
+        String lastEmail = getLastAccountEmail();
+
+        // Se a última URL salva era de uma instância individual ou erro, reseta para o seletor
+        if (lastSavedUrl != null && !lastSavedUrl.isEmpty()) {
+            if (lastSavedUrl.contains("error") || lastSavedUrl.contains("instance-disconnected")) {
+                return buildSelectorUrl(lastEmail);
+            }
+            // Se já tem url válida e contém a conta, usa ela
+            return lastSavedUrl;
+        }
+
+        return buildSelectorUrl(lastEmail);
+    }
+
+    private String buildSelectorUrl(String email) {
+        if (email != null && !email.trim().isEmpty()) {
+            try {
+                return BASE_URL + "?authuser=" + URLEncoder.encode(email.trim(), StandardCharsets.UTF_8.toString());
+            } catch (Exception ignored) {
+                return BASE_URL + "?authuser=" + email.trim();
+            }
+        }
+        return BASE_URL;
+    }
+
+    private String getLastAccountEmail() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getString(KEY_LAST_ACCOUNT_EMAIL, DEFAULT_ACCOUNT_EMAIL);
+    }
+
+    private void saveLastAccountEmail(String email) {
+        if (email == null || email.trim().isEmpty() || !email.contains("@")) return;
+        String cleanEmail = email.trim();
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String current = prefs.getString(KEY_LAST_ACCOUNT_EMAIL, "");
+        if (!cleanEmail.equalsIgnoreCase(current)) {
+            Log.i(TAG, "Última conta atualizada e persistida: " + cleanEmail);
+            prefs.edit().putString(KEY_LAST_ACCOUNT_EMAIL, cleanEmail).apply();
+        }
     }
 
     private void configureWindowDecorations() {
@@ -151,7 +207,7 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
             cookieManager.setAcceptThirdPartyCookies(webView, true);
         }
 
-        // Migração e injeção automática de todas as credenciais oficiais da conta Pro
+        // Migração e injeção de credenciais de sessão
         SessionMigrator.applySessionCookies(this);
 
         webView.setBackgroundColor(Color.BLACK);
@@ -221,12 +277,18 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
             super.onPageStarted(view, url, favicon);
             progressBar.setVisibility(View.VISIBLE);
+
+            // Extrai parâmetro authuser se presente na navegação
+            extractAccountFromUrl(url);
         }
 
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
             progressBar.setVisibility(View.GONE);
+
+            extractAccountFromUrl(url);
+
             if (url != null && url.startsWith("https://antigravity.google.com") && !url.contains("error")) {
                 getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                         .edit()
@@ -235,6 +297,17 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
             }
             CookieManager.getInstance().flush();
             injectWatchdogScript();
+        }
+
+        private void extractAccountFromUrl(String url) {
+            if (url == null) return;
+            try {
+                Uri uri = Uri.parse(url);
+                String authUser = uri.getQueryParameter("authuser");
+                if (authUser != null && authUser.contains("@")) {
+                    saveLastAccountEmail(authUser);
+                }
+            } catch (Exception ignored) {}
         }
 
         @Override
@@ -270,6 +343,16 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
             } else {
                 progressBar.setVisibility(View.GONE);
             }
+        }
+
+        @Override
+        public void onPermissionRequest(final android.webkit.PermissionRequest request) {
+            // Concede automaticamente recursos solicitados pelo WebRTC do Antigravity
+            runOnUiThread(() -> {
+                try {
+                    request.grant(request.getResources());
+                } catch (Exception ignored) {}
+            });
         }
 
         @Override
@@ -316,14 +399,37 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
 
     public class AntigravityNativeBridge {
         @JavascriptInterface
-        public void onInstanceDisconnected() {
-            Log.w(TAG, "[Bridge] Notificação 'Instance disconnected' recebida do DOM.");
-            handler.post(() -> performSmartReconnect(false));
+        public void onInstanceDisconnected(boolean buttonAutoClicked) {
+            Log.w(TAG, "[Bridge] Notificação 'Instance disconnected' recebida. Botão auto-clicado: " + buttonAutoClicked);
+            triggerHapticFeedback();
+
+            // Reseta a URL salva para o seletor de instâncias
+            String selectorUrl = buildSelectorUrl(getLastAccountEmail());
+            getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(KEY_LAST_URL, selectorUrl)
+                    .apply();
+
+            // Se o botão não redirecionou em 1.5s, força a navegação para o seletor com a conta correta
+            handler.postDelayed(() -> {
+                String current = webView.getUrl();
+                if (current != null && (current.contains("instance-disconnected") || current.contains("/instance/"))) {
+                    Log.i(TAG, "Forçando navegação para o Seletor de Instâncias...");
+                    webView.loadUrl(selectorUrl);
+                }
+            }, 1500);
+        }
+
+        @JavascriptInterface
+        public void onAccountDetected(String email) {
+            if (email != null && !email.trim().isEmpty()) {
+                saveLastAccountEmail(email);
+            }
         }
 
         @JavascriptInterface
         public void onConnectingHangDetected() {
-            Log.w(TAG, "[Bridge] Travamento no handshake 'Connecting to instance' detectado pelo Sentinel.");
+            Log.w(TAG, "[Bridge] Travamento no handshake 'Connecting to instance' detectado.");
             handler.post(() -> performSmartReconnect(true));
         }
 
@@ -345,7 +451,7 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         String js = "(function() {\n" +
                 "  if (window.__antigravitySentinelInjected) return;\n" +
                 "  window.__antigravitySentinelInjected = true;\n" +
-                "  console.log('[Sentinel Pro v2.8] Ativado com auto-cura de handshake e resiliência.');\n" +
+                "  console.log('[Sentinel Pro v3.0] Ativado com auto-cura de instâncias, conta persistente e keep-alive.');\n" +
                 "  \n" +
                 "  // 1. Interceptor de WebSocket nativo\n" +
                 "  if (window.WebSocket) {\n" +
@@ -360,9 +466,47 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                 "    window.WebSocket.prototype = OriginalWS.prototype;\n" +
                 "  }\n" +
                 "  \n" +
-                "  // 2. Auto-recuperação do DOM e detecção de travamento de handshake\n" +
+                "  // 2. Loop de verificação periódica de integridade e auto-recuperação\n" +
                 "  setInterval(function() {\n" +
-                "    // Tenta encontrar botões de reconexão ou retry automáticos\n" +
+                "    // A. Detecção ativa de conta logada no DOM do Google\n" +
+                "    try {\n" +
+                "      const accountElem = document.querySelector('[aria-label*=\"@\"], [data-email*=\"@\"], img[alt*=\"@\"]');\n" +
+                "      if (accountElem) {\n" +
+                "        const label = accountElem.getAttribute('aria-label') || accountElem.getAttribute('data-email') || accountElem.getAttribute('alt') || '';\n" +
+                "        const match = label.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})/);\n" +
+                "        if (match && match[1] && window.AntigravityNative) {\n" +
+                "          window.AntigravityNative.onAccountDetected(match[1]);\n" +
+                "        }\n" +
+                "      }\n" +
+                "    } catch(e) {}\n" +
+                "    \n" +
+                "    // B. Tratamento cirúrgico de 'Instance disconnected' / 'This instance is no longer connected'\n" +
+                "    const text = document.body ? document.body.innerText : '';\n" +
+                "    const isDisconnected = text.includes('Instance disconnected') || \n" +
+                "                           text.includes('This instance is no longer connected') || \n" +
+                "                           text.includes('Pick another one to continue') ||\n" +
+                "                           text.includes('Instância desconectada');\n" +
+                "    \n" +
+                "    if (isDisconnected) {\n" +
+                "      console.log('[Sentinel] Tela de Instância Desconectada detectada. Localizando seletor...');\n" +
+                "      let buttonClicked = false;\n" +
+                "      const buttons = document.querySelectorAll('button, [role=\"button\"], a');\n" +
+                "      for (let i = 0; i < buttons.length; i++) {\n" +
+                "        const bText = (buttons[i].innerText || buttons[i].getAttribute('aria-label') || '').toLowerCase();\n" +
+                "        if (bText.includes('instance selector') || bText.includes('seletor de inst') || bText.includes('pick another') || bText.includes('escolher outra')) {\n" +
+                "          console.log('[Sentinel] Auto-clicando em Go to Instance Selector...');\n" +
+                "          buttons[i].click();\n" +
+                "          buttonClicked = true;\n" +
+                "          break;\n" +
+                "        }\n" +
+                "      }\n" +
+                "      if (window.AntigravityNative) {\n" +
+                "        window.AntigravityNative.onInstanceDisconnected(buttonClicked);\n" +
+                "      }\n" +
+                "      return;\n" +
+                "    }\n" +
+                "    \n" +
+                "    // C. Auto-clique em botões tradicionais de Reconectar / Retry\n" +
                 "    const buttons = document.querySelectorAll('button, [role=\"button\"]');\n" +
                 "    for (let i = 0; i < buttons.length; i++) {\n" +
                 "      const label = (buttons[i].innerText || buttons[i].getAttribute('aria-label') || '').toLowerCase();\n" +
@@ -373,20 +517,12 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                 "      }\n" +
                 "    }\n" +
                 "    \n" +
-                "    const text = document.body ? document.body.innerText : '';\n" +
-                "    if (text.includes('Instance disconnected') || text.includes('Waiting for connection or Wi-Fi to resume')) {\n" +
-                "      if (window.AntigravityNative) {\n" +
-                "        window.AntigravityNative.onInstanceDisconnected();\n" +
-                "      }\n" +
-                "      return;\n" +
-                "    }\n" +
-                "    \n" +
-                "    // Detecção ativa de loop infinito em 'Connecting to instance...'\n" +
+                "    // D. Prevenção de travamento no handshake 'Connecting to instance...'\n" +
                 "    if (text.includes('Connecting to instance') || text.includes('Conectando à instância')) {\n" +
                 "      window.__connectingHangCount = (window.__connectingHangCount || 0) + 1;\n" +
-                "      // 5 ciclos x 1.8s = ~9 segundos preso na tela preta de conexão\n" +
-                "      if (window.__connectingHangCount >= 5) {\n" +
-                "        console.log('[Sentinel] Travamento em Connecting to instance detectado. Forçando renegociação do handshake...');\n" +
+                "      // Tolerância de 25 ciclos x 1.8s = ~45 segundos para handshake WebRTC/STUN/TURN\n" +
+                "      if (window.__connectingHangCount >= 25) {\n" +
+                "        console.log('[Sentinel] Travamento real de handshake detectado após 45s. Forçando renegociação...');\n" +
                 "        window.__connectingHangCount = 0;\n" +
                 "        if (window.AntigravityNative) {\n" +
                 "          window.AntigravityNative.onConnectingHangDetected();\n" +
@@ -410,27 +546,29 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         lastReconnectTime = now;
 
         if (isNetworkConnected()) {
-            Log.i(TAG, "Rede ativa. Disparando soft-reconnect do Antigravity...");
-            Toast.makeText(this, "Reconectando instância Antigravity...", Toast.LENGTH_SHORT).show();
+            Log.i(TAG, "Rede ativa. Executando reconexão resiliente...");
+            Toast.makeText(this, "Reconectando Google Antigravity...", Toast.LENGTH_SHORT).show();
             webView.reload();
         } else {
-            Log.w(TAG, "Sem rede no momento. Aguardando conectividade.");
+            Log.w(TAG, "Sem conectividade física. Aguardando recuperação do sistema.");
         }
     }
 
-    // Mantém a camada de rádio celular e Wi-Fi sempre ativas (evita expiração da tabela NAT da operadora/roteador)
+    // Mantém as tabelas NAT do roteador Wi-Fi e operadora 5G/4G permanentemente abertas
     private void startStealthRadioKeepAlive() {
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
                 if (webView != null && isNetworkConnected()) {
-                    // Executa um fetch ultraleve sem CORS para favicon que refresca a tabela NAT sem travar a thread
-                    String keepAliveJs = "fetch('https://antigravity.google.com/favicon.ico', { mode: 'no-cors', cache: 'no-store' }).catch(function(){});";
+                    String keepAliveJs = "(function() {\n" +
+                            "  fetch('https://antigravity.google.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).catch(function(){});\n" +
+                            "  fetch('https://jetski-webchannel.googleapis.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).catch(function(){});\n" +
+                            "})();";
                     webView.evaluateJavascript(keepAliveJs, null);
                 }
-                handler.postDelayed(this, 18000); // Executa a cada 18 segundos
+                handler.postDelayed(this, 15000); // Executa a cada 15 segundos
             }
-        }, 10000);
+        }, 8000);
     }
 
     private boolean isNetworkConnected() {
@@ -451,9 +589,9 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                 if (webView != null) {
                     injectWatchdogScript();
                 }
-                handler.postDelayed(this, 8000);
+                handler.postDelayed(this, 6000);
             }
-        }, 8000);
+        }, 6000);
     }
 
     @Override
@@ -466,9 +604,7 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         handler.post(() -> {
             String currentUrl = webView.getUrl();
             if (currentUrl == null || currentUrl.isEmpty() || currentUrl.startsWith("data:") || currentUrl.startsWith("about:blank")) {
-                String target = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                        .getString(KEY_LAST_URL, DEFAULT_URL);
-                webView.loadUrl(target);
+                webView.loadUrl(buildSelectorUrl(getLastAccountEmail()));
             } else {
                 performSmartReconnect(true);
             }

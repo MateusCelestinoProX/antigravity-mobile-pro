@@ -152,8 +152,8 @@ public class KeepAliveService extends Service {
             builder = new Notification.Builder(this);
         }
 
-        builder.setContentTitle("Antigravity Link Ativo")
-                .setContentText("Sincronização de alta estabilidade com Mac OS")
+        builder.setContentTitle("Google Antigravity Link Ativo")
+                .setContentText("Conexão Nuvem Google, Mac OS & Android")
                 .setSmallIcon(R.drawable.ic_stat_antigravity)
                 .setContentIntent(pendingIntent)
                 .setOngoing(true);
