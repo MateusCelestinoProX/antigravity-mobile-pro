@@ -2,10 +2,12 @@
   "0": "🚀 Antigravity Mobile Pro",
   "1": "2. Soluções Implementadas no Antigravity Mobile Pro",
   "2": "KeepAliveService",
-  "4": ".onCreate",
-  "5": ".performSmartReconnect",
+  "3": "Override",
+  "4": ".configureWebView",
+  "5": "MainActivity",
   "6": "NetworkStateListener",
+  "7": "AntigravityNativeBridge",
   "9": "build_apk.sh",
   "10": "install_apk.sh",
-  "13": "MainActivity"
+  "13": "MainActivity.java"
 }

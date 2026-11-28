@@ -4,45 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient",
-      "label": "AntigravityWebChromeClient",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "antigravitywebchromeclient",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L265"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient",
-      "label": "AntigravityWebViewClient",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "antigravitywebviewclient",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L219"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "label": "MainActivity",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "mainactivity",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L36"
-    },
-    {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice",
       "label": "KeepAliveService",
       "_callable": true,
@@ -53,7 +14,33 @@
       "file_type": "code",
       "norm_label": "keepaliveservice",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L20"
+      "source_location": "L19"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient",
+      "label": "AntigravityWebChromeClient",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "antigravitywebchromeclient",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L617"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient",
+      "label": "AntigravityWebViewClient",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "antigravitywebviewclient",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L555"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_sessionmigrator_sessionmigrator",
@@ -62,24 +49,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": ".onCreate",
+      "community_name": ".configureWebView",
       "file_type": "code",
       "norm_label": "sessionmigrator",
       "source_file": "src/com/mateuscelestino/antigravitymobile/SessionMigrator.java",
       "source_location": "L11"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
-      "label": "AntigravityNativeBridge",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "label": "MainActivity",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
-      "norm_label": "antigravitynativebridge",
+      "norm_label": "mainactivity",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L317"
+      "source_location": "L55"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_networkstatelistener",
@@ -95,256 +82,103 @@
       "source_location": "L30"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_onprogresschanged",
-      "label": ".onProgressChanged()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "label": "AntigravityNativeBridge",
       "_callable": true,
+      "_callable_class": true,
       "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
       "file_type": "code",
-      "norm_label": ".onprogresschanged()",
+      "norm_label": "antigravitynativebridge",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L266"
+      "source_location": "L677"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_onshowfilechooser",
-      "label": ".onShowFileChooser()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_configuretouchandgestures_0",
+      "label": ".lambda$configureTouchAndGestures$0()",
       "_callable": true,
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
           {
-            "callee": "createIntent",
-            "receiver_type": "FileChooserParams",
-            "lang": "java",
-            "line": "L283"
-          }
-        ]
-      },
-      "norm_label": ".onshowfilechooser()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onpagefinished",
-      "label": ".onPageFinished()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "getInstance",
-            "receiver_type": "CookieManager",
-            "lang": "java",
-            "line": "L236"
-          }
-        ]
-      },
-      "norm_label": ".onpagefinished()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L226"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onpagestarted",
-      "label": ".onPageStarted()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": ".onpagestarted()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L220"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onreceivederror",
-      "label": ".onReceivedError()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "isForMainFrame",
-            "receiver_type": "WebResourceRequest",
-            "lang": "java",
-            "line": "L243"
-          },
-          {
-            "callee": "w",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L244"
-          },
-          {
-            "callee": "getDescription",
-            "receiver_type": "WebResourceError",
-            "lang": "java",
-            "line": "L244"
-          }
-        ]
-      },
-      "norm_label": ".onreceivederror()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L240"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_shouldoverrideurlloading",
-      "label": ".shouldOverrideUrlLoading()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "getUrl",
-            "receiver_type": "WebResourceRequest",
-            "lang": "java",
-            "line": "L250"
-          },
-          {
-            "callee": "getHost",
-            "receiver_type": "Uri",
-            "lang": "java",
-            "line": "L251"
-          }
-        ]
-      },
-      "norm_label": ".shouldoverrideurlloading()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L248"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_injectwatchdogscript",
-      "label": ".injectWatchdogScript()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "evaluateJavascript",
-            "receiver_type": "WebView",
-            "lang": "java",
-            "line": "L401"
-          }
-        ]
-      },
-      "norm_label": ".injectwatchdogscript()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L344"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onbackpressed",
-      "label": ".onBackPressed()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "canGoBack",
-            "receiver_type": "WebView",
-            "lang": "java",
-            "line": "L485"
-          },
-          {
-            "callee": "goBack",
-            "receiver_type": "WebView",
-            "lang": "java",
-            "line": "L486"
-          }
-        ]
-      },
-      "norm_label": ".onbackpressed()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L483"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworklost",
-      "label": ".onNetworkLost()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "w",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L480"
-          }
-        ]
-      },
-      "norm_label": ".onnetworklost()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L478"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onpause",
-      "label": ".onPause()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "getInstance",
-            "receiver_type": "CookieManager",
-            "lang": "java",
-            "line": "L505"
-          }
-        ]
-      },
-      "norm_label": ".onpause()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L501"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onresume",
-      "label": ".onResume()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "onResume",
-            "receiver_type": "WebView",
+            "callee": "getAction",
+            "receiver_type": "MotionEvent",
             "lang": "java",
             "line": "L496"
           },
           {
-            "callee": "getInstance",
-            "receiver_type": "CookieManager",
+            "callee": "getScrollY",
+            "receiver_type": "WebView",
             "lang": "java",
-            "line": "L497"
+            "line": "L499"
+          },
+          {
+            "callee": "getY",
+            "receiver_type": "MotionEvent",
+            "lang": "java",
+            "line": "L500"
+          },
+          {
+            "callee": "setVisibility",
+            "receiver_type": "ProgressBar",
+            "lang": "java",
+            "line": "L511"
+          },
+          {
+            "callee": "setProgress",
+            "receiver_type": "ProgressBar",
+            "lang": "java",
+            "line": "L512"
+          },
+          {
+            "callee": "i",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L524"
           }
         ]
       },
-      "norm_label": ".onresume()",
+      "norm_label": ".lambda$configuretouchandgestures$0()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L492"
+      "source_location": "L495"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_triggerhapticfeedback",
+      "label": ".triggerHapticFeedback()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 13,
+      "community_name": "MainActivity.java",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "vibrate",
+            "receiver_type": "Vibrator",
+            "lang": "java",
+            "line": "L542"
+          },
+          {
+            "callee": "createOneShot",
+            "receiver_type": "VibrationEffect",
+            "lang": "java",
+            "line": "L542"
+          },
+          {
+            "callee": "performHapticFeedback",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L546"
+          }
+        ]
+      },
+      "norm_label": ".triggerhapticfeedback()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L538"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_acquirelocks",
@@ -360,55 +194,55 @@
             "callee": "newWakeLock",
             "receiver_type": "PowerManager",
             "lang": "java",
-            "line": "L65"
+            "line": "L64"
           },
           {
             "callee": "setReferenceCounted",
             "receiver_type": "WakeLock",
             "lang": "java",
-            "line": "L69"
+            "line": "L66"
           },
           {
             "callee": "acquire",
             "receiver_type": "WakeLock",
             "lang": "java",
-            "line": "L70"
+            "line": "L67"
           },
           {
             "callee": "createWifiLock",
             "receiver_type": "WifiManager",
             "lang": "java",
-            "line": "L75"
+            "line": "L71"
           },
           {
             "callee": "setReferenceCounted",
             "receiver_type": "WifiLock",
             "lang": "java",
-            "line": "L79"
+            "line": "L73"
           },
           {
             "callee": "acquire",
             "receiver_type": "WifiLock",
             "lang": "java",
-            "line": "L80"
+            "line": "L74"
           },
           {
             "callee": "i",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L82"
+            "line": "L76"
           },
           {
             "callee": "e",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L84"
+            "line": "L78"
           }
         ]
       },
       "norm_label": ".acquirelocks()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L61"
+      "source_location": "L60"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_buildnotification",
@@ -424,31 +258,31 @@
             "callee": "setFlags",
             "receiver_type": "Intent",
             "lang": "java",
-            "line": "L142"
+            "line": "L131"
           },
           {
             "callee": "getActivity",
             "receiver_type": "PendingIntent",
             "lang": "java",
-            "line": "L143"
+            "line": "L132"
           },
           {
             "callee": "setContentTitle",
             "receiver_type": "Builder",
             "lang": "java",
-            "line": "L155"
+            "line": "L138"
           },
           {
             "callee": "build",
             "receiver_type": "Builder",
             "lang": "java",
-            "line": "L161"
+            "line": "L139"
           }
         ]
       },
       "norm_label": ".buildnotification()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L140"
+      "source_location": "L128"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_createnotificationchannel",
@@ -464,43 +298,43 @@
             "callee": "setDescription",
             "receiver_type": "NotificationChannel",
             "lang": "java",
-            "line": "L127"
+            "line": "L116"
           },
           {
             "callee": "setShowBadge",
             "receiver_type": "NotificationChannel",
             "lang": "java",
-            "line": "L128"
+            "line": "L117"
           },
           {
             "callee": "enableVibration",
             "receiver_type": "NotificationChannel",
             "lang": "java",
-            "line": "L129"
+            "line": "L118"
           },
           {
             "callee": "enableLights",
             "receiver_type": "NotificationChannel",
             "lang": "java",
-            "line": "L130"
+            "line": "L119"
           },
           {
             "callee": "setSound",
             "receiver_type": "NotificationChannel",
             "lang": "java",
-            "line": "L131"
+            "line": "L120"
           },
           {
             "callee": "createNotificationChannel",
             "receiver_type": "NotificationManager",
             "lang": "java",
-            "line": "L135"
+            "line": "L123"
           }
         ]
       },
       "norm_label": ".createnotificationchannel()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L120"
+      "source_location": "L113"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_onbind",
@@ -512,7 +346,7 @@
       "file_type": "code",
       "norm_label": ".onbind()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L177"
+      "source_location": "L164"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_oncreate",
@@ -528,13 +362,13 @@
             "callee": "i",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L47"
+            "line": "L46"
           }
         ]
       },
       "norm_label": ".oncreate()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L41"
+      "source_location": "L40"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_ondestroy",
@@ -550,43 +384,43 @@
             "callee": "isHeld",
             "receiver_type": "WakeLock",
             "lang": "java",
-            "line": "L168"
+            "line": "L148"
           },
           {
             "callee": "release",
             "receiver_type": "WakeLock",
             "lang": "java",
-            "line": "L168"
+            "line": "L149"
           },
           {
             "callee": "isHeld",
             "receiver_type": "WifiLock",
             "lang": "java",
-            "line": "L169"
+            "line": "L152"
           },
           {
             "callee": "release",
             "receiver_type": "WifiLock",
             "lang": "java",
-            "line": "L169"
+            "line": "L153"
           },
           {
             "callee": "unregisterNetworkCallback",
             "receiver_type": "ConnectivityManager",
             "lang": "java",
-            "line": "L171"
+            "line": "L157"
           },
           {
             "callee": "i",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L174"
+            "line": "L161"
           }
         ]
       },
       "norm_label": ".ondestroy()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L164"
+      "source_location": "L142"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_onstartcommand",
@@ -602,13 +436,13 @@
             "callee": "e",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L56"
+            "line": "L55"
           }
         ]
       },
       "norm_label": ".onstartcommand()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L50"
+      "source_location": "L49"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_registernetworkmonitoring",
@@ -624,19 +458,19 @@
             "callee": "registerNetworkCallback",
             "receiver_type": "ConnectivityManager",
             "lang": "java",
-            "line": "L113"
+            "line": "L106"
           },
           {
             "callee": "e",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L116"
+            "line": "L109"
           }
         ]
       },
       "norm_label": ".registernetworkmonitoring()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L88"
+      "source_location": "L82"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onactivityresult",
@@ -652,25 +486,325 @@
             "callee": "getData",
             "receiver_type": "Intent",
             "lang": "java",
-            "line": "L299"
+            "line": "L652"
           },
           {
             "callee": "getClipData",
             "receiver_type": "Intent",
             "lang": "java",
-            "line": "L301"
+            "line": "L654"
           },
           {
             "callee": "onReceiveValue",
             "receiver_type": "ValueCallback",
             "lang": "java",
-            "line": "L309"
+            "line": "L662"
           }
         ]
       },
       "norm_label": ".onactivityresult()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L293"
+      "source_location": "L646"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_antigravitywebchromeclient",
+      "label": ".AntigravityWebChromeClient()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": ".antigravitywebchromeclient()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L618"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_onprogresschanged",
+      "label": ".onProgressChanged()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": ".onprogresschanged()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L621"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_onshowfilechooser",
+      "label": ".onShowFileChooser()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "createIntent",
+            "receiver_type": "FileChooserParams",
+            "lang": "java",
+            "line": "L637"
+          }
+        ]
+      },
+      "norm_label": ".onshowfilechooser()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L630"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_extractaccountfromurl",
+      "label": ".extractAccountFromUrl()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "parse",
+            "receiver_type": "Uri",
+            "lang": "java",
+            "line": "L583"
+          }
+        ]
+      },
+      "norm_label": ".extractaccountfromurl()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L578"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onpagefinished",
+      "label": ".onPageFinished()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getInstance",
+            "receiver_type": "CookieManager",
+            "lang": "java",
+            "line": "L574"
+          }
+        ]
+      },
+      "norm_label": ".onpagefinished()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L566"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onpagestarted",
+      "label": ".onPageStarted()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": ".onpagestarted()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L559"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onreceivederror",
+      "label": ".onReceivedError()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "isForMainFrame",
+            "receiver_type": "WebResourceRequest",
+            "lang": "java",
+            "line": "L594"
+          },
+          {
+            "callee": "w",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L595"
+          },
+          {
+            "callee": "valueOf",
+            "receiver_type": "String",
+            "lang": "java",
+            "line": "L595"
+          },
+          {
+            "callee": "getDescription",
+            "receiver_type": "WebResourceError",
+            "lang": "java",
+            "line": "L595"
+          }
+        ]
+      },
+      "norm_label": ".onreceivederror()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L591"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_shouldoverrideurlloading",
+      "label": ".shouldOverrideUrlLoading()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getUrl",
+            "receiver_type": "WebResourceRequest",
+            "lang": "java",
+            "line": "L601"
+          },
+          {
+            "callee": "getHost",
+            "receiver_type": "Uri",
+            "lang": "java",
+            "line": "L602"
+          }
+        ]
+      },
+      "norm_label": ".shouldoverrideurlloading()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L599"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onbackpressed",
+      "label": ".onBackPressed()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "canGoBack",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L859"
+          },
+          {
+            "callee": "goBack",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L860"
+          }
+        ]
+      },
+      "norm_label": ".onbackpressed()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L857"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworkavailable",
+      "label": ".onNetworkAvailable()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "i",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L829"
+          },
+          {
+            "callee": "post",
+            "receiver_type": "Handler",
+            "lang": "java",
+            "line": "L833"
+          }
+        ]
+      },
+      "norm_label": ".onnetworkavailable()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L827"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworklost",
+      "label": ".onNetworkLost()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "w",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L854"
+          }
+        ]
+      },
+      "norm_label": ".onnetworklost()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L852"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onpause",
+      "label": ".onPause()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "onPause",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L887"
+          },
+          {
+            "callee": "getInstance",
+            "receiver_type": "CookieManager",
+            "lang": "java",
+            "line": "L888"
+          }
+        ]
+      },
+      "norm_label": ".onpause()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L882"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_antigravitynativebridge",
+      "label": ".AntigravityNativeBridge()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": ".configureWebView",
+      "file_type": "code",
+      "norm_label": ".antigravitynativebridge()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L678"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_antigravitywebviewclient",
+      "label": ".AntigravityWebViewClient()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": ".configureWebView",
+      "file_type": "code",
+      "norm_label": ".antigravitywebviewclient()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L556"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
@@ -678,7 +812,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": ".onCreate",
+      "community_name": ".configureWebView",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
@@ -686,287 +820,163 @@
             "callee": "getSettings",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L118"
+            "line": "L450"
           },
           {
             "callee": "setJavaScriptEnabled",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L119"
+            "line": "L451"
           },
           {
             "callee": "setDomStorageEnabled",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L120"
+            "line": "L452"
           },
           {
             "callee": "setDatabaseEnabled",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L121"
+            "line": "L453"
           },
           {
             "callee": "setCacheMode",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L122"
+            "line": "L454"
           },
           {
             "callee": "setSupportZoom",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L123"
+            "line": "L455"
           },
           {
             "callee": "setBuiltInZoomControls",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L124"
+            "line": "L456"
           },
           {
             "callee": "setDisplayZoomControls",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L125"
+            "line": "L457"
           },
           {
             "callee": "setUseWideViewPort",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L126"
+            "line": "L458"
           },
           {
             "callee": "setLoadWithOverviewMode",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L127"
+            "line": "L459"
           },
           {
             "callee": "setAllowFileAccess",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L128"
+            "line": "L460"
           },
           {
             "callee": "setAllowContentAccess",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L129"
+            "line": "L461"
           },
           {
             "callee": "setMediaPlaybackRequiresUserGesture",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L130"
+            "line": "L462"
           },
           {
             "callee": "setSafeBrowsingEnabled",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L134"
+            "line": "L464"
           },
           {
             "callee": "setLayerType",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L136"
+            "line": "L466"
           },
           {
             "callee": "setMixedContentMode",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L139"
+            "line": "L468"
           },
           {
             "callee": "setOffscreenPreRaster",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L140"
-          },
-          {
-            "callee": "getUserAgentString",
-            "receiver_type": "WebSettings",
-            "lang": "java",
-            "line": "L144"
+            "line": "L469"
           },
           {
             "callee": "setUserAgentString",
             "receiver_type": "WebSettings",
             "lang": "java",
-            "line": "L146"
+            "line": "L471"
+          },
+          {
+            "callee": "getUserAgentString",
+            "receiver_type": "WebSettings",
+            "lang": "java",
+            "line": "L471"
           },
           {
             "callee": "getInstance",
             "receiver_type": "CookieManager",
             "lang": "java",
-            "line": "L148"
+            "line": "L472"
           },
           {
             "callee": "setAcceptCookie",
             "receiver_type": "CookieManager",
             "lang": "java",
-            "line": "L149"
+            "line": "L473"
           },
           {
             "callee": "setAcceptThirdPartyCookies",
             "receiver_type": "CookieManager",
             "lang": "java",
-            "line": "L151"
+            "line": "L475"
           },
           {
             "callee": "setBackgroundColor",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L157"
+            "line": "L478"
           },
           {
             "callee": "addJavascriptInterface",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L158"
+            "line": "L479"
           },
           {
             "callee": "setWebViewClient",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L160"
+            "line": "L480"
           },
           {
             "callee": "setWebChromeClient",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L161"
+            "line": "L481"
           }
         ]
       },
       "norm_label": ".configurewebview()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L116"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewindowdecorations",
-      "label": ".configureWindowDecorations()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "clearFlags",
-            "receiver_type": "Window",
-            "lang": "java",
-            "line": "L92"
-          },
-          {
-            "callee": "addFlags",
-            "receiver_type": "Window",
-            "lang": "java",
-            "line": "L93"
-          },
-          {
-            "callee": "setStatusBarColor",
-            "receiver_type": "Window",
-            "lang": "java",
-            "line": "L94"
-          },
-          {
-            "callee": "setNavigationBarColor",
-            "receiver_type": "Window",
-            "lang": "java",
-            "line": "L95"
-          },
-          {
-            "callee": "setDecorFitsSystemWindows",
-            "receiver_type": "Window",
-            "lang": "java",
-            "line": "L98"
-          }
-        ]
-      },
-      "norm_label": ".configurewindowdecorations()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L90"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "label": ".onCreate()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "getMainLooper",
-            "receiver_type": "Looper",
-            "lang": "java",
-            "line": "L72"
-          },
-          {
-            "callee": "loadUrl",
-            "receiver_type": "WebView",
-            "lang": "java",
-            "line": "L81"
-          },
-          {
-            "callee": "restoreState",
-            "receiver_type": "WebView",
-            "lang": "java",
-            "line": "L83"
-          }
-        ]
-      },
-      "norm_label": ".oncreate()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L59"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startstealthradiokeepalive",
-      "label": ".startStealthRadioKeepAlive()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "postDelayed",
-            "receiver_type": "Handler",
-            "lang": "java",
-            "line": "L423"
-          }
-        ]
-      },
-      "norm_label": ".startstealthradiokeepalive()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L422"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startwatchdogloop",
-      "label": ".startWatchdogLoop()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "postDelayed",
-            "receiver_type": "Handler",
-            "lang": "java",
-            "line": "L448"
-          }
-        ]
-      },
-      "norm_label": ".startwatchdogloop()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L447"
+      "source_location": "L449"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_sessionmigrator_sessionmigrator_applysessioncookies",
@@ -974,7 +984,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": ".onCreate",
+      "community_name": ".configureWebView",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
@@ -1069,92 +1079,38 @@
       "source_location": "L14"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_log",
-      "label": ".log()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_addsavedaccount",
+      "label": ".addSavedAccount()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "d",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L340"
-          }
-        ]
-      },
-      "norm_label": ".log()",
+      "norm_label": ".addsavedaccount()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L338"
+      "source_location": "L210"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onconnectinghangdetected",
-      "label": ".onConnectingHangDetected()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_buildselectorurl",
+      "label": ".buildSelectorUrl()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
           {
-            "callee": "w",
-            "receiver_type": "Log",
+            "callee": "encode",
+            "receiver_type": "URLEncoder",
             "lang": "java",
-            "line": "L326"
+            "line": "L395"
           }
         ]
       },
-      "norm_label": ".onconnectinghangdetected()",
+      "norm_label": ".buildselectorurl()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L324"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_oninstancedisconnected",
-      "label": ".onInstanceDisconnected()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": ".performSmartReconnect",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "w",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L320"
-          }
-        ]
-      },
-      "norm_label": ".oninstancedisconnected()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L318"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onsocketclosed",
-      "label": ".onSocketClosed()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": ".performSmartReconnect",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "w",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L332"
-          }
-        ]
-      },
-      "norm_label": ".onsocketclosed()",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L330"
+      "source_location": "L392"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
@@ -1162,7 +1118,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
@@ -1170,37 +1126,127 @@
             "callee": "setOnTouchListener",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L167"
-          },
-          {
-            "callee": "getScrollY",
-            "receiver_type": "WebView",
-            "lang": "java",
-            "line": "L170"
-          },
-          {
-            "callee": "setVisibility",
-            "receiver_type": "ProgressBar",
-            "lang": "java",
-            "line": "L182"
-          },
-          {
-            "callee": "setProgress",
-            "receiver_type": "ProgressBar",
-            "lang": "java",
-            "line": "L183"
-          },
-          {
-            "callee": "i",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L195"
+            "line": "L485"
           }
         ]
       },
       "norm_label": ".configuretouchandgestures()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L164"
+      "source_location": "L484"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewindowdecorations",
+      "label": ".configureWindowDecorations()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "clearFlags",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L425"
+          },
+          {
+            "callee": "addFlags",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L426"
+          },
+          {
+            "callee": "setStatusBarColor",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L427"
+          },
+          {
+            "callee": "setNavigationBarColor",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L428"
+          },
+          {
+            "callee": "setDecorFitsSystemWindows",
+            "receiver_type": "Window",
+            "lang": "java",
+            "line": "L430"
+          }
+        ]
+      },
+      "norm_label": ".configurewindowdecorations()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L423"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_dptopx",
+      "label": ".dpToPx()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".dptopx()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L115"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
+      "label": ".getLastAccountEmail()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".getlastaccountemail()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L404"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getsavedaccountslist",
+      "label": ".getSavedAccountsList()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getString",
+            "receiver_type": "SharedPreferences",
+            "lang": "java",
+            "line": "L190"
+          }
+        ]
+      },
+      "norm_label": ".getsavedaccountslist()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L188"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_injectwatchdogscript",
+      "label": ".injectWatchdogScript()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "evaluateJavascript",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L766"
+          }
+        ]
+      },
+      "norm_label": ".injectwatchdogscript()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L765"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_isnetworkconnected",
@@ -1208,7 +1254,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
@@ -1216,59 +1262,127 @@
             "callee": "getActiveNetworkInfo",
             "receiver_type": "ConnectivityManager",
             "lang": "java",
-            "line": "L440"
+            "line": "L806"
           },
           {
             "callee": "isConnected",
             "receiver_type": "NetworkInfo",
             "lang": "java",
-            "line": "L441"
+            "line": "L809"
           }
         ]
       },
       "norm_label": ".isnetworkconnected()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L436"
+      "source_location": "L802"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworkavailable",
-      "label": ".onNetworkAvailable()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_onnetworkavailable_1",
+      "label": ".lambda$onNetworkAvailable$1()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
           {
-            "callee": "i",
-            "receiver_type": "Log",
-            "lang": "java",
-            "line": "L461"
-          },
-          {
-            "callee": "post",
-            "receiver_type": "Handler",
-            "lang": "java",
-            "line": "L466"
-          },
-          {
             "callee": "getUrl",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L467"
+            "line": "L844"
           },
           {
             "callee": "loadUrl",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L471"
+            "line": "L846"
           }
         ]
       },
-      "norm_label": ".onnetworkavailable()",
+      "norm_label": ".lambda$onnetworkavailable$1()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L459"
+      "source_location": "L843"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "label": ".onCreate()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getMainLooper",
+            "receiver_type": "Looper",
+            "lang": "java",
+            "line": "L91"
+          },
+          {
+            "callee": "i",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L98"
+          },
+          {
+            "callee": "loadUrl",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L99"
+          },
+          {
+            "callee": "postDelayed",
+            "receiver_type": "Handler",
+            "lang": "java",
+            "line": "L100"
+          },
+          {
+            "callee": "restoreState",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L109"
+          }
+        ]
+      },
+      "norm_label": ".oncreate()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L82"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onresume",
+      "label": ".onResume()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "onResume",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L872"
+          },
+          {
+            "callee": "getInstance",
+            "receiver_type": "CookieManager",
+            "lang": "java",
+            "line": "L873"
+          },
+          {
+            "callee": "i",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L877"
+          }
+        ]
+      },
+      "norm_label": ".onresume()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L866"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
@@ -1276,79 +1390,549 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
           {
-            "callee": "currentTimeMillis",
-            "receiver_type": "System",
-            "lang": "java",
-            "line": "L405"
-          },
-          {
             "callee": "i",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L413"
+            "line": "L772"
           },
           {
-            "callee": "makeText",
-            "receiver_type": "Toast",
+            "callee": "currentTimeMillis",
+            "receiver_type": "System",
             "lang": "java",
-            "line": "L414"
+            "line": "L776"
           },
           {
             "callee": "reload",
             "receiver_type": "WebView",
             "lang": "java",
-            "line": "L415"
+            "line": "L783"
           },
           {
             "callee": "w",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L417"
+            "line": "L786"
           }
         ]
       },
       "norm_label": ".performsmartreconnect()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L404"
+      "source_location": "L770"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_triggerhapticfeedback",
-      "label": ".triggerHapticFeedback()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_resolveinitialurl",
+      "label": ".resolveInitialUrl()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".resolveinitialurl()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L379"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_savelastaccountemail",
+      "label": ".saveLastAccountEmail()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
           {
-            "callee": "vibrate",
-            "receiver_type": "Vibrator",
+            "callee": "getString",
+            "receiver_type": "SharedPreferences",
             "lang": "java",
-            "line": "L212"
+            "line": "L415"
           },
           {
-            "callee": "createOneShot",
-            "receiver_type": "VibrationEffect",
+            "callee": "i",
+            "receiver_type": "Log",
             "lang": "java",
-            "line": "L212"
+            "line": "L416"
           },
           {
-            "callee": "performHapticFeedback",
-            "receiver_type": "WebView",
+            "callee": "edit",
+            "receiver_type": "SharedPreferences",
             "lang": "java",
-            "line": "L214"
+            "line": "L417"
           }
         ]
       },
-      "norm_label": ".triggerhapticfeedback()",
+      "norm_label": ".savelastaccountemail()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L209"
+      "source_location": "L409"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_selectandloadaccount",
+      "label": ".selectAndLoadAccount()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "i",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L232"
+          },
+          {
+            "callee": "loadUrl",
+            "receiver_type": "WebView",
+            "lang": "java",
+            "line": "L233"
+          }
+        ]
+      },
+      "norm_label": ".selectandloadaccount()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L225"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
+      "label": ".setupAccountSwitcherButton()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "setTextColor",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L125"
+          },
+          {
+            "callee": "setTextSize",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L126"
+          },
+          {
+            "callee": "setTypeface",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L127"
+          },
+          {
+            "callee": "create",
+            "receiver_type": "Typeface",
+            "lang": "java",
+            "line": "L127"
+          },
+          {
+            "callee": "setShape",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L131"
+          },
+          {
+            "callee": "setColor",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L132"
+          },
+          {
+            "callee": "setCornerRadius",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L133"
+          },
+          {
+            "callee": "setStroke",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L134"
+          },
+          {
+            "callee": "setBackground",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L135"
+          },
+          {
+            "callee": "setPadding",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L139"
+          },
+          {
+            "callee": "addRule",
+            "receiver_type": "LayoutParams",
+            "lang": "java",
+            "line": "L146"
+          },
+          {
+            "callee": "setLayoutParams",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L150"
+          },
+          {
+            "callee": "setElevation",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L152"
+          },
+          {
+            "callee": "setOnClickListener",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L155"
+          },
+          {
+            "callee": "addView",
+            "receiver_type": "RelativeLayout",
+            "lang": "java",
+            "line": "L163"
+          }
+        ]
+      },
+      "norm_label": ".setupaccountswitcherbutton()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L119"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaccountselectordialog",
+      "label": ".showAccountSelectorDialog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "setOrientation",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L240"
+          },
+          {
+            "callee": "setBackgroundColor",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L241"
+          },
+          {
+            "callee": "setPadding",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L243"
+          },
+          {
+            "callee": "setText",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L246"
+          },
+          {
+            "callee": "setTextColor",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L247"
+          },
+          {
+            "callee": "setTextSize",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L248"
+          },
+          {
+            "callee": "setTypeface",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L249"
+          },
+          {
+            "callee": "addView",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L250"
+          },
+          {
+            "callee": "setPadding",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L256"
+          },
+          {
+            "callee": "setView",
+            "receiver_type": "Builder",
+            "lang": "java",
+            "line": "L265"
+          },
+          {
+            "callee": "setGravity",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L271"
+          },
+          {
+            "callee": "setColor",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L275"
+          },
+          {
+            "callee": "setStroke",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L276"
+          },
+          {
+            "callee": "setCornerRadius",
+            "receiver_type": "GradientDrawable",
+            "lang": "java",
+            "line": "L281"
+          },
+          {
+            "callee": "setBackground",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L282"
+          },
+          {
+            "callee": "setLayoutParams",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L292"
+          },
+          {
+            "callee": "setLayoutParams",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L301"
+          },
+          {
+            "callee": "setBackground",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L314"
+          },
+          {
+            "callee": "setOnClickListener",
+            "receiver_type": "LinearLayout",
+            "lang": "java",
+            "line": "L319"
+          },
+          {
+            "callee": "setGravity",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L335"
+          },
+          {
+            "callee": "setOnClickListener",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L337"
+          },
+          {
+            "callee": "addView",
+            "receiver_type": "ScrollView",
+            "lang": "java",
+            "line": "L346"
+          },
+          {
+            "callee": "show",
+            "receiver_type": "AlertDialog",
+            "lang": "java",
+            "line": "L349"
+          }
+        ]
+      },
+      "norm_label": ".showaccountselectordialog()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L236"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaddaccountinputdialog",
+      "label": ".showAddAccountInputDialog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "setTitle",
+            "receiver_type": "Builder",
+            "lang": "java",
+            "line": "L354"
+          },
+          {
+            "callee": "setHint",
+            "receiver_type": "EditText",
+            "lang": "java",
+            "line": "L357"
+          },
+          {
+            "callee": "setTextColor",
+            "receiver_type": "EditText",
+            "lang": "java",
+            "line": "L358"
+          },
+          {
+            "callee": "setHintTextColor",
+            "receiver_type": "EditText",
+            "lang": "java",
+            "line": "L359"
+          },
+          {
+            "callee": "setSingleLine",
+            "receiver_type": "EditText",
+            "lang": "java",
+            "line": "L360"
+          },
+          {
+            "callee": "setInputType",
+            "receiver_type": "EditText",
+            "lang": "java",
+            "line": "L361"
+          },
+          {
+            "callee": "setPadding",
+            "receiver_type": "EditText",
+            "lang": "java",
+            "line": "L363"
+          },
+          {
+            "callee": "setView",
+            "receiver_type": "Builder",
+            "lang": "java",
+            "line": "L364"
+          },
+          {
+            "callee": "setPositiveButton",
+            "receiver_type": "Builder",
+            "lang": "java",
+            "line": "L366"
+          },
+          {
+            "callee": "setNegativeButton",
+            "receiver_type": "Builder",
+            "lang": "java",
+            "line": "L375"
+          },
+          {
+            "callee": "show",
+            "receiver_type": "Builder",
+            "lang": "java",
+            "line": "L376"
+          }
+        ]
+      },
+      "norm_label": ".showaddaccountinputdialog()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L352"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startpersistentservice",
+      "label": ".startPersistentService()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "e",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L444"
+          }
+        ]
+      },
+      "norm_label": ".startpersistentservice()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L434"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startstealthradiokeepalive",
+      "label": ".startStealthRadioKeepAlive()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "postDelayed",
+            "receiver_type": "Handler",
+            "lang": "java",
+            "line": "L790"
+          }
+        ]
+      },
+      "norm_label": ".startstealthradiokeepalive()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L789"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startwatchdogloop",
+      "label": ".startWatchdogLoop()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "postDelayed",
+            "receiver_type": "Handler",
+            "lang": "java",
+            "line": "L816"
+          }
+        ]
+      },
+      "norm_label": ".startwatchdogloop()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L815"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_updateaccountswitcherbuttontext",
+      "label": ".updateAccountSwitcherButtonText()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "setSpan",
+            "receiver_type": "SpannableString",
+            "lang": "java",
+            "line": "L182"
+          },
+          {
+            "callee": "setText",
+            "receiver_type": "TextView",
+            "lang": "java",
+            "line": "L185"
+          }
+        ]
+      },
+      "norm_label": ".updateaccountswitcherbuttontext()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L166"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice_setnetworklistener",
@@ -1360,7 +1944,7 @@
       "file_type": "code",
       "norm_label": ".setnetworklistener()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L37"
+      "source_location": "L36"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_networkstatelistener_onnetworkavailable",
@@ -1384,7 +1968,7 @@
       "file_type": "code",
       "norm_label": ".onnetworklost()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L32"
+      "source_location": "L33"
     },
     {
       "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_ondestroy",
@@ -1396,29 +1980,165 @@
       "file_type": "code",
       "norm_label": ".ondestroy()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L509"
+      "source_location": "L892"
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startpersistentservice",
-      "label": ".startPersistentService()",
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_lambda_onconnectinghangdetected_1",
+      "label": ".lambda$onConnectingHangDetected$1()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "NetworkStateListener",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "norm_label": ".lambda$onconnectinghangdetected$1()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L736"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_lambda_oninstancedisconnected_0",
+      "label": ".lambda$onInstanceDisconnected$0()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
           {
-            "callee": "e",
+            "callee": "i",
             "receiver_type": "Log",
             "lang": "java",
-            "line": "L112"
+            "line": "L701"
           }
         ]
       },
-      "norm_label": ".startpersistentservice()",
+      "norm_label": ".lambda$oninstancedisconnected$0()",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L102"
+      "source_location": "L697"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_lambda_onsocketclosed_2",
+      "label": ".lambda$onSocketClosed$2()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "norm_label": ".lambda$onsocketclosed$2()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L754"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_log",
+      "label": ".log()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "d",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L760"
+          }
+        ]
+      },
+      "norm_label": ".log()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L758"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onaccountdetected",
+      "label": ".onAccountDetected()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "norm_label": ".onaccountdetected()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L707"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onconnectinghangdetected",
+      "label": ".onConnectingHangDetected()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "w",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L726"
+          }
+        ]
+      },
+      "norm_label": ".onconnectinghangdetected()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L724"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_oninstancedisconnected",
+      "label": ".onInstanceDisconnected()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "w",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L683"
+          }
+        ]
+      },
+      "norm_label": ".oninstancedisconnected()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L681"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onsocketclosed",
+      "label": ".onSocketClosed()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "w",
+            "receiver_type": "Log",
+            "lang": "java",
+            "line": "L742"
+          }
+        ]
+      },
+      "norm_label": ".onsocketclosed()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L740"
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_openaccountselector",
+      "label": ".openAccountSelector()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "norm_label": ".openaccountselector()",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L714"
     },
     {
       "id": "readme",
@@ -1815,7 +2535,7 @@
       "label": "android.app.Activity",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "norm_label": "android.app.activity",
       "source_file": "",
@@ -1826,20 +2546,20 @@
       "label": "android.graphics.Bitmap",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "norm_label": "android.graphics.bitmap",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "android_net_uri",
-      "label": "android.net.Uri",
+      "id": "android_os_bundle",
+      "label": "android.os.Bundle",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
-      "norm_label": "android.net.uri",
+      "norm_label": "android.os.bundle",
       "source_file": "",
       "source_location": ""
     },
@@ -1848,7 +2568,7 @@
       "label": "android.os.Handler",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "norm_label": "android.os.handler",
       "source_file": "",
@@ -1859,75 +2579,31 @@
       "label": "android.os.Vibrator",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "norm_label": "android.os.vibrator",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "android_webkit_valuecallback",
-      "label": "android.webkit.ValueCallback",
+      "id": "android_view_motionevent",
+      "label": "android.view.MotionEvent",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
-      "norm_label": "android.webkit.valuecallback",
+      "norm_label": "android.view.motionevent",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "android_webkit_webchromeclient",
-      "label": "android.webkit.WebChromeClient",
+      "id": "android_view_view",
+      "label": "android.view.View",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
-      "norm_label": "android.webkit.webchromeclient",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "android_webkit_webresourceerror",
-      "label": "android.webkit.WebResourceError",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "android.webkit.webresourceerror",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "android_webkit_webresourcerequest",
-      "label": "android.webkit.WebResourceRequest",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "android.webkit.webresourcerequest",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "android_webkit_webview",
-      "label": "android.webkit.WebView",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "android.webkit.webview",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "android_webkit_webviewclient",
-      "label": "android.webkit.WebViewClient",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "android.webkit.webviewclient",
+      "norm_label": "android.view.view",
       "source_file": "",
       "source_location": ""
     },
@@ -1936,20 +2612,20 @@
       "label": "android.widget.ProgressBar",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "norm_label": "android.widget.progressbar",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "filechooserparams",
-      "label": "FileChooserParams",
+      "id": "android_widget_textview",
+      "label": "android.widget.TextView",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
-      "norm_label": "filechooserparams",
+      "norm_label": "android.widget.textview",
       "source_file": "",
       "source_location": ""
     },
@@ -1958,22 +2634,11 @@
       "label": "MainActivity.java",
       "_origin": "ast",
       "community": 13,
-      "community_name": "MainActivity",
+      "community_name": "MainActivity.java",
       "file_type": "code",
       "norm_label": "mainactivity.java",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
       "source_location": "L1"
-    },
-    {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_java_override",
-      "label": "Override",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "MainActivity",
-      "file_type": "code",
-      "norm_label": "override",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "android_app_notification",
@@ -2097,13 +2762,112 @@
       "source_location": ""
     },
     {
-      "id": "android_annotation_suppresslint",
-      "label": "android.annotation.SuppressLint",
+      "id": "android_net_uri",
+      "label": "android.net.Uri",
       "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
+      "community": 3,
+      "community_name": "Override",
       "file_type": "code",
-      "norm_label": "android.annotation.suppresslint",
+      "norm_label": "android.net.uri",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_valuecallback",
+      "label": "android.webkit.ValueCallback",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "android.webkit.valuecallback",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_webchromeclient",
+      "label": "android.webkit.WebChromeClient",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "android.webkit.webchromeclient",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_webresourceerror",
+      "label": "android.webkit.WebResourceError",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "android.webkit.webresourceerror",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_webresourcerequest",
+      "label": "android.webkit.WebResourceRequest",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "android.webkit.webresourcerequest",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_webview",
+      "label": "android.webkit.WebView",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "android.webkit.webview",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_webviewclient",
+      "label": "android.webkit.WebViewClient",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "android.webkit.webviewclient",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "filechooserparams",
+      "label": "FileChooserParams",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "filechooserparams",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_java_intent",
+      "label": "Intent",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "intent",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_java_override",
+      "label": "Override",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "Override",
+      "file_type": "code",
+      "norm_label": "override",
       "source_file": "",
       "source_location": ""
     },
@@ -2112,31 +2876,9 @@
       "label": "android.content.Context",
       "_origin": "ast",
       "community": 4,
-      "community_name": ".onCreate",
+      "community_name": ".configureWebView",
       "file_type": "code",
       "norm_label": "android.content.context",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "android_os_bundle",
-      "label": "android.os.Bundle",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
-      "file_type": "code",
-      "norm_label": "android.os.bundle",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "handler",
-      "label": "Handler",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": ".onCreate",
-      "file_type": "code",
-      "norm_label": "handler",
       "source_file": "",
       "source_location": ""
     },
@@ -2145,31 +2887,42 @@
       "label": "SessionMigrator.java",
       "_origin": "ast",
       "community": 4,
-      "community_name": ".onCreate",
+      "community_name": ".configureWebView",
       "file_type": "code",
       "norm_label": "sessionmigrator.java",
       "source_file": "src/com/mateuscelestino/antigravitymobile/SessionMigrator.java",
       "source_location": "L1"
     },
     {
-      "id": "android_webkit_javascriptinterface",
-      "label": "android.webkit.JavascriptInterface",
+      "id": "handler",
+      "label": "Handler",
       "_origin": "ast",
       "community": 5,
-      "community_name": ".performSmartReconnect",
+      "community_name": "MainActivity",
       "file_type": "code",
-      "norm_label": "android.webkit.javascriptinterface",
+      "norm_label": "handler",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "src_com_mateuscelestino_antigravitymobile_mainactivity_java_intent",
-      "label": "Intent",
+      "id": "textview",
+      "label": "TextView",
       "_origin": "ast",
-      "community": 6,
-      "community_name": "NetworkStateListener",
+      "community": 5,
+      "community_name": "MainActivity",
       "file_type": "code",
-      "norm_label": "intent",
+      "norm_label": "textview",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_webkit_javascriptinterface",
+      "label": "android.webkit.JavascriptInterface",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "AntigravityNativeBridge",
+      "file_type": "code",
+      "norm_label": "android.webkit.javascriptinterface",
       "source_file": "",
       "source_location": ""
     },
@@ -2244,7 +2997,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L177",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -2256,7 +3009,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L41",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -2268,7 +3021,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L164",
+      "source_location": "L142",
       "weight": 1.0
     },
     {
@@ -2280,7 +3033,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L50",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -2292,7 +3045,19 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L338",
+      "source_location": "L758",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onaccountdetected",
+      "target": "android_webkit_javascriptinterface",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "attribute",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L707",
       "weight": 1.0
     },
     {
@@ -2304,7 +3069,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L324",
+      "source_location": "L724",
       "weight": 1.0
     },
     {
@@ -2316,7 +3081,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L318",
+      "source_location": "L681",
       "weight": 1.0
     },
     {
@@ -2328,7 +3093,19 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L330",
+      "source_location": "L740",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_openaccountselector",
+      "target": "android_webkit_javascriptinterface",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "attribute",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L714",
       "weight": 1.0
     },
     {
@@ -2340,7 +3117,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L266",
+      "source_location": "L621",
       "weight": 1.0
     },
     {
@@ -2352,7 +3129,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275",
+      "source_location": "L630",
       "weight": 1.0
     },
     {
@@ -2364,7 +3141,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L226",
+      "source_location": "L566",
       "weight": 1.0
     },
     {
@@ -2376,7 +3153,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L220",
+      "source_location": "L559",
       "weight": 1.0
     },
     {
@@ -2388,7 +3165,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L240",
+      "source_location": "L591",
       "weight": 1.0
     },
     {
@@ -2400,31 +3177,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L248",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
-      "target": "android_annotation_suppresslint",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "attribute",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L164",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
-      "target": "android_annotation_suppresslint",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "attribute",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L116",
+      "source_location": "L599",
       "weight": 1.0
     },
     {
@@ -2436,7 +3189,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L293",
+      "source_location": "L646",
       "weight": 1.0
     },
     {
@@ -2448,19 +3201,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L483",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "target": "android_annotation_suppresslint",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "attribute",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L59",
+      "source_location": "L857",
       "weight": 1.0
     },
     {
@@ -2472,7 +3213,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L59",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -2484,7 +3225,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L509",
+      "source_location": "L892",
       "weight": 1.0
     },
     {
@@ -2496,7 +3237,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L459",
+      "source_location": "L827",
       "weight": 1.0
     },
     {
@@ -2508,7 +3249,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L478",
+      "source_location": "L852",
       "weight": 1.0
     },
     {
@@ -2520,7 +3261,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L501",
+      "source_location": "L882",
       "weight": 1.0
     },
     {
@@ -2532,7 +3273,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L492",
+      "source_location": "L866",
       "weight": 1.0
     },
     {
@@ -2544,7 +3285,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L141",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -2556,7 +3297,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L44",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -2568,7 +3309,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L45",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -2580,7 +3321,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L46",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -2604,55 +3345,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L96",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onconnectinghangdetected",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L327",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_oninstancedisconnected",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L321",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onsocketclosed",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L334",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onpagefinished",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_injectwatchdogscript",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_extractaccountfromurl",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L237",
+      "source_location": "L570",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_onpagestarted",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_extractaccountfromurl",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L563",
       "weight": 1.0
     },
     {
@@ -2664,31 +3381,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L256",
+      "source_location": "L607",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_triggerhapticfeedback",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_addsavedaccount",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getsavedaccountslist",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L185",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L197",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -2700,103 +3405,115 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L155",
+      "source_location": "L477",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_antigravitynativebridge",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L158",
+      "source_location": "L479",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_antigravitywebviewclient",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L160",
+      "source_location": "L480",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_antigravitywebchromeclient",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L161",
+      "source_location": "L481",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewindowdecorations",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getsavedaccountslist",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L64",
+      "source_location": "L193",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "target": "handler",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_configuretouchandgestures_0",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_triggerhapticfeedback",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L72",
+      "source_location": "L514",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startpersistentservice",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_configuretouchandgestures_0",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L74",
+      "source_location": "L526",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_onnetworkavailable_1",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_buildselectorurl",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L75",
+      "source_location": "L846",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_onnetworkavailable_1",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L76",
+      "source_location": "L846",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_onnetworkavailable_1",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L848",
       "weight": 1.0
     },
     {
@@ -2808,7 +3525,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L86",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -2820,7 +3537,91 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L87",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewindowdecorations",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L85",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "handler",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L91",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startpersistentservice",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L92",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L93",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L94",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L95",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_resolveinitialurl",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -2832,11 +3633,11 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L512",
+      "source_location": "L895",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworkavailable",
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onresume",
       "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
       "relation": "calls",
       "_origin": "ast",
@@ -2844,7 +3645,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L473",
+      "source_location": "L878",
       "weight": 1.0
     },
     {
@@ -2856,7 +3657,211 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L412",
+      "source_location": "L781",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_resolveinitialurl",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L381",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_resolveinitialurl",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_buildselectorurl",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L384",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_savelastaccountemail",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_addsavedaccount",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L418",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_savelastaccountemail",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_updateaccountswitcherbuttontext",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L419",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_selectandloadaccount",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_savelastaccountemail",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L228",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_selectandloadaccount",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_addsavedaccount",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L229",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_selectandloadaccount",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_updateaccountswitcherbuttontext",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L230",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_selectandloadaccount",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_buildselectorurl",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L231",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
+      "target": "textview",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L123",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L124",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_updateaccountswitcherbuttontext",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L124",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_dptopx",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L133",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaccountselectordialog",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_dptopx",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L242",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaccountselectordialog",
+      "target": "textview",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L245",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaccountselectordialog",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L263",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaccountselectordialog",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getsavedaccountslist",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L264",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaddaccountinputdialog",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_dptopx",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L362",
       "weight": 1.0
     },
     {
@@ -2868,7 +3873,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L104",
+      "source_location": "L436",
       "weight": 1.0
     },
     {
@@ -2880,31 +3885,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L105",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice",
-      "target": "wakelock",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "field",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L25",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice",
-      "target": "wifilock",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "field",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L26",
+      "source_location": "L437",
       "weight": 1.0
     },
     {
@@ -2916,7 +3897,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L27",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -2928,55 +3909,31 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L28",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "android_webkit_webview",
+      "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice",
+      "target": "wakelock",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "field",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L42",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "android_widget_progressbar",
+      "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice",
+      "target": "wifilock",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "field",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L43",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "android_os_handler",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "field",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L44",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "android_os_vibrator",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "field",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L45",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -2988,7 +3945,67 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L46",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "android_os_handler",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "android_widget_progressbar",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "android_os_vibrator",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "android_webkit_webview",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "android_widget_textview",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -3000,7 +4017,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275",
+      "source_location": "L630",
       "weight": 1.0
     },
     {
@@ -3012,19 +4029,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L46",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice",
-      "target": "android_net_connectivitymanager",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L10",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
@@ -3036,7 +4041,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L16",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -3065,7 +4070,7 @@
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice",
-      "target": "android_content_context",
+      "target": "android_content_intent",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -3077,7 +4082,7 @@
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_keepaliveservice",
-      "target": "android_content_intent",
+      "target": "android_net_connectivitymanager",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -3089,7 +4094,7 @@
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
-      "target": "android_net_uri",
+      "target": "android_os_bundle",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -3101,18 +4106,6 @@
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
-      "target": "android_os_bundle",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L13",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
       "target": "android_os_handler",
       "relation": "imports",
       "_origin": "ast",
@@ -3120,7 +4113,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L14",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -3132,7 +4125,31 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "android_view_motionevent",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
       "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "android_view_view",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -3144,7 +4161,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L25",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -3156,7 +4173,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L26",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -3168,7 +4185,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L27",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -3180,7 +4197,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L28",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -3192,19 +4209,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L29",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
-      "target": "android_annotation_suppresslint",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L3",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -3216,7 +4221,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L31",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -3228,7 +4233,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L32",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -3240,7 +4245,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L33",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -3252,19 +4257,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L4",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
-      "target": "android_content_context",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L5",
+      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -3276,7 +4269,31 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L6",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "android_widget_textview",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_keepaliveservice",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -3288,12 +4305,24 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L7",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
       "target": "android_net_connectivitymanager",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "android_net_uri",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -3324,7 +4353,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L177",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -3336,7 +4365,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L50",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -3348,7 +4377,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L37",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -3360,7 +4389,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L266",
+      "source_location": "L621",
       "weight": 1.0
     },
     {
@@ -3372,7 +4401,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275",
+      "source_location": "L630",
       "weight": 1.0
     },
     {
@@ -3384,7 +4413,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275",
+      "source_location": "L630",
       "weight": 1.0
     },
     {
@@ -3396,7 +4425,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275",
+      "source_location": "L630",
       "weight": 1.0
     },
     {
@@ -3408,7 +4437,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L226",
+      "source_location": "L566",
       "weight": 1.0
     },
     {
@@ -3420,7 +4449,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L220",
+      "source_location": "L559",
       "weight": 1.0
     },
     {
@@ -3432,7 +4461,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L220",
+      "source_location": "L559",
       "weight": 1.0
     },
     {
@@ -3444,7 +4473,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L240",
+      "source_location": "L591",
       "weight": 1.0
     },
     {
@@ -3456,7 +4485,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L240",
+      "source_location": "L591",
       "weight": 1.0
     },
     {
@@ -3468,7 +4497,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L240",
+      "source_location": "L591",
       "weight": 1.0
     },
     {
@@ -3480,7 +4509,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L248",
+      "source_location": "L599",
       "weight": 1.0
     },
     {
@@ -3492,7 +4521,31 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L248",
+      "source_location": "L599",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_configuretouchandgestures_0",
+      "target": "android_view_motionevent",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L495",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_configuretouchandgestures_0",
+      "target": "android_view_view",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L495",
       "weight": 1.0
     },
     {
@@ -3504,7 +4557,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L293",
+      "source_location": "L646",
       "weight": 1.0
     },
     {
@@ -3516,7 +4569,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L59",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -3540,7 +4593,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L140",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -3552,7 +4605,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L177",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -3893,7 +4946,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -3908,17 +4961,6 @@
       "weight": 1.0
     },
     {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L36",
-      "weight": 1.0
-    },
-    {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
       "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient",
       "relation": "contains",
@@ -3926,7 +4968,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L219",
+      "source_location": "L555",
       "weight": 1.0
     },
     {
@@ -3937,7 +4979,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L265",
+      "source_location": "L617",
       "weight": 1.0
     },
     {
@@ -3948,7 +4990,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L317",
+      "source_location": "L677",
       "weight": 1.0
     },
     {
@@ -3992,7 +5034,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L36",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_keepaliveservice_keepaliveservice",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -4003,7 +5067,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -4014,7 +5078,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L265",
+      "source_location": "L617",
       "weight": 1.0
     },
     {
@@ -4025,7 +5089,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L219",
+      "source_location": "L555",
       "weight": 1.0
     },
     {
@@ -4036,7 +5100,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L36",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -4047,7 +5111,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L120",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -4058,7 +5122,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L140",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -4069,7 +5133,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L164",
+      "source_location": "L142",
       "weight": 1.0
     },
     {
@@ -4080,7 +5144,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L177",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -4091,7 +5155,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L37",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -4102,7 +5166,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L41",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -4113,7 +5177,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L50",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -4124,7 +5188,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L61",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -4135,7 +5199,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L88",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -4157,7 +5221,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java",
-      "source_location": "L32",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_antigravitynativebridge",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L678",
       "weight": 1.0
     },
     {
@@ -4168,7 +5243,40 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L318",
+      "source_location": "L681",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_lambda_oninstancedisconnected_0",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L697",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_onaccountdetected",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L707",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_openaccountselector",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L714",
       "weight": 1.0
     },
     {
@@ -4179,7 +5287,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L324",
+      "source_location": "L724",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_lambda_onconnectinghangdetected_1",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L736",
       "weight": 1.0
     },
     {
@@ -4190,7 +5309,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L330",
+      "source_location": "L740",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_lambda_onsocketclosed_2",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L754",
       "weight": 1.0
     },
     {
@@ -4201,7 +5331,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L338",
+      "source_location": "L758",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebchromeclient_antigravitywebchromeclient",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L618",
       "weight": 1.0
     },
     {
@@ -4212,7 +5353,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L266",
+      "source_location": "L621",
       "weight": 1.0
     },
     {
@@ -4223,7 +5364,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L275",
+      "source_location": "L630",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_antigravitywebviewclient",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L556",
       "weight": 1.0
     },
     {
@@ -4234,7 +5386,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L220",
+      "source_location": "L559",
       "weight": 1.0
     },
     {
@@ -4245,7 +5397,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L226",
+      "source_location": "L566",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitywebviewclient_extractaccountfromurl",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L578",
       "weight": 1.0
     },
     {
@@ -4256,7 +5419,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L240",
+      "source_location": "L591",
       "weight": 1.0
     },
     {
@@ -4267,78 +5430,122 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L248",
+      "source_location": "L599",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startpersistentservice",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_dptopx",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L102",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_setupaccountswitcherbutton",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L116",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_updateaccountswitcherbuttontext",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L164",
+      "source_location": "L166",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_triggerhapticfeedback",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getsavedaccountslist",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L209",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onactivityresult",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_addsavedaccount",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L293",
+      "source_location": "L210",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_injectwatchdogscript",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_selectandloadaccount",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L344",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaccountselectordialog",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L236",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_showaddaccountinputdialog",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L352",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_resolveinitialurl",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L379",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_buildselectorurl",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L392",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -4349,112 +5556,13 @@
     },
     {
       "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startstealthradiokeepalive",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_savelastaccountemail",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L422",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_isnetworkconnected",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L436",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startwatchdogloop",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L447",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworkavailable",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L459",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworklost",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L478",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onbackpressed",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L483",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onresume",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L492",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onpause",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L501",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_ondestroy",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L509",
-      "weight": 1.0
-    },
-    {
-      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
-      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L59",
+      "source_location": "L409",
       "weight": 1.0
     },
     {
@@ -4465,7 +5573,216 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
-      "source_location": "L90",
+      "source_location": "L423",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startpersistentservice",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L434",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configurewebview",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L449",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_configuretouchandgestures",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L484",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_configuretouchandgestures_0",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L495",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_triggerhapticfeedback",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L538",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onactivityresult",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L646",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_injectwatchdogscript",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L765",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_performsmartreconnect",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L770",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startstealthradiokeepalive",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L789",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_isnetworkconnected",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L802",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_startwatchdogloop",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L815",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_oncreate",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L82",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworkavailable",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L827",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_lambda_onnetworkavailable_1",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L843",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onnetworklost",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L852",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onbackpressed",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L857",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onresume",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L866",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_onpause",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L882",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_ondestroy",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L892",
       "weight": 1.0
     },
     {
@@ -4478,8 +5795,32 @@
       "source_file": "src/com/mateuscelestino/antigravitymobile/SessionMigrator.java",
       "source_location": "L14",
       "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_oninstancedisconnected",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_buildselectorurl",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L686",
+      "weight": 1.0
+    },
+    {
+      "source": "src_com_mateuscelestino_antigravitymobile_mainactivity_antigravitynativebridge_oninstancedisconnected",
+      "target": "src_com_mateuscelestino_antigravitymobile_mainactivity_mainactivity_getlastaccountemail",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "context": "call",
+      "source_file": "src/com/mateuscelestino/antigravitymobile/MainActivity.java",
+      "source_location": "L686",
+      "weight": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "dd0f6f2a06641e3d9343792f34428465e51df3f8"
+  "built_at_commit": "9c6922161e783330cf452255265be5dd17e2425c"
 }

@@ -6,15 +6,15 @@
     "semantic_hash": ""
   },
   "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java": {
-    "mtime": 1792951854.03301,
-    "seen": 1792951931.833405,
-    "ast_hash": "3373c8fec76c59eef0eb0f758df7bb5d",
+    "mtime": 1795832253.2700045,
+    "seen": 1795832316.299068,
+    "ast_hash": "9d88b500fd74c2f90f1befa242b71f83",
     "semantic_hash": ""
   },
   "src/com/mateuscelestino/antigravitymobile/MainActivity.java": {
-    "mtime": 1793574796.3736901,
-    "seen": 1793574815.60529,
-    "ast_hash": "b6d126638a7a8ce527043d17903149af",
+    "mtime": 1795832269.6504648,
+    "seen": 1795832316.299069,
+    "ast_hash": "6edc68679b2d5923f991be58dbf7f44e",
     "semantic_hash": ""
   },
   "res/drawable/ic_launcher.png": {
@@ -99,6 +99,12 @@
     "mtime": 1792988857.7237322,
     "seen": 1792988934.699807,
     "ast_hash": "e46634669d752b52ba44ba12c3f86500",
+    "semantic_hash": ""
+  },
+  "assets/default_account.json": {
+    "mtime": 1795818157.4722555,
+    "seen": 1795818472.755924,
+    "ast_hash": "6f7247011580f0ba951d7a98bf8f0551",
     "semantic_hash": ""
   }
 }
