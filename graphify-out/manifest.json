@@ -1,20 +1,20 @@
 {
   "build_apk.sh": {
-    "mtime": 1798647241.3064113,
-    "seen": 1798647425.282392,
-    "ast_hash": "6c75c745ef653cbf1d5a73421481473d",
+    "mtime": 1798651268.0951123,
+    "seen": 1798651373.797447,
+    "ast_hash": "97f0b50fd6de95ca606e75c5ee18eaac",
     "semantic_hash": ""
   },
   "src/com/mateuscelestino/antigravitymobile/KeepAliveService.java": {
-    "mtime": 1798647241.269991,
-    "seen": 1798647425.282398,
-    "ast_hash": "be6238022c4655a3405e620c12cef350",
+    "mtime": 1798651267.9610186,
+    "seen": 1798651373.7974558,
+    "ast_hash": "211167c2242454324e0c816373b89457",
     "semantic_hash": ""
   },
   "src/com/mateuscelestino/antigravitymobile/MainActivity.java": {
-    "mtime": 1798647241.2917361,
-    "seen": 1798647425.282401,
-    "ast_hash": "99dbc018c15586d83cd30dc152c5f5a9",
+    "mtime": 1798651268.046608,
+    "seen": 1798651373.797459,
+    "ast_hash": "6a607435fd675da985639ae331de1122",
     "semantic_hash": ""
   },
   "res/drawable/ic_launcher.png": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "src/com/mateuscelestino/antigravitymobile/SessionMigrator.java": {
-    "mtime": 1798647241.255244,
-    "seen": 1798647425.2824042,
-    "ast_hash": "a7f925479a8cbc71d7e325160de47c89",
+    "mtime": 1798651267.9277182,
+    "seen": 1798651373.797462,
+    "ast_hash": "29aa80f7145cfbe6d2095dfcb81d95fa",
     "semantic_hash": ""
   },
   "screen_test2.png": {
@@ -84,21 +84,21 @@
     "semantic_hash": ""
   },
   "install_apk.sh": {
-    "mtime": 1798647176.4833343,
-    "seen": 1798647425.282395,
-    "ast_hash": "da46260f53a73b88e657b43cbd3382ac",
+    "mtime": 1798651268.1540306,
+    "seen": 1798651373.797452,
+    "ast_hash": "7e246f2636b8531f370911375c6674cf",
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1798647176.4708645,
-    "seen": 1798647425.2824068,
-    "ast_hash": "ba1d5d626626e2dc308342c6c8fd648c",
+    "mtime": 1798651268.183947,
+    "seen": 1798651373.797466,
+    "ast_hash": "5b188cbf5da05cd97925bef8edfd7042",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798647411.4988875,
-    "seen": 1798647425.282409,
-    "ast_hash": "21307a5fd3e517e00608a5df0a864025",
+    "mtime": 1798651304.31788,
+    "seen": 1798651373.797469,
+    "ast_hash": "c427b62da3b2eb5f8da5836016757950",
     "semantic_hash": ""
   },
   "assets/default_account.json": {

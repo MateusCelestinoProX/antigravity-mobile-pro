@@ -40,13 +40,19 @@ public class KeepAliveService extends Service {
         networkListener = listener;
     }
 
+    public static void clearNetworkListenerIfMatches(NetworkStateListener listener) {
+        if (networkListener == listener) {
+            networkListener = null;
+        }
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
         createNotificationChannel();
         acquireLocks();
         registerNetworkMonitoring();
-        Log.i(TAG, "KeepAliveService v3.1.0-pro criado.");
+        Log.i(TAG, "KeepAliveService v3.2.0-pro criado.");
     }
 
     @Override

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.mateuscelestino.antigravitymobile"
-    android:versionCode="20261230"
-    android:versionName="3.1.0-pro">
+    android:versionCode="20261231"
+    android:versionName="3.2.0-pro">
 
     <uses-sdk
         android:minSdkVersion="26"

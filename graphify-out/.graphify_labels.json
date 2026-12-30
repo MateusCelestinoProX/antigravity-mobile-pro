@@ -1,11 +1,11 @@
 {
-  "0": "Google Antigravity Mobile Pro (`v3.1.0-pro`)",
-  "1": "2. Soluções Implementadas no Antigravity Mobile Pro",
+  "0": "Google Antigravity Mobile Pro (`v3.2.0-pro`)",
+  "1": "Arquitetura Técnica — Google Antigravity Mobile Pro (`v3.2.0-pro`)",
   "2": "KeepAliveService",
-  "3": "MainActivity.java",
+  "3": "android.webkit.WebView",
   "5": "MainActivity",
   "6": "Override",
-  "7": ".isAntigravityOrigin",
+  "7": ".showAccountSelectorDialog",
   "9": "build_apk.sh",
   "10": "install_apk.sh"
 }

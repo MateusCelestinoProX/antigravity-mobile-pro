@@ -6,6 +6,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -55,6 +56,7 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 public class MainActivity extends Activity implements KeepAliveService.NetworkStateListener {
     private static final String TAG = "AntigravityMainActivity";
@@ -84,7 +86,10 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
     };
 
     private static final int FILE_CHOOSER_REQUEST_CODE = 2026;
-    private static final float PULL_THRESHOLD_DP = 110f;
+    private static final float PULL_THRESHOLD_DP = 130f;
+    private static final Pattern EMAIL_PATTERN = Pattern.compile(
+            "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+    );
 
     private RelativeLayout rootLayout;
     private WebView webView;
@@ -103,9 +108,11 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
     private long lastReconnectTime = 0L;
     private String pendingSwitchTargetEmail = null;
 
+    private float touchStartX = 0f;
     private float touchStartY = 0f;
     private boolean isPulling = false;
     private float pullThresholdPx = 0f;
+    private long lastBridgeEventMs = 0L;
 
     private Runnable pendingSocketReconnectRunnable;
 
@@ -127,11 +134,12 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         startPersistentService();
         KeepAliveService.setNetworkListener(this);
 
-        boolean migrated = SessionMigrator.migrateLegacyBrokenSessionIfNeeded(this, webView);
-        if (migrated) {
+        boolean migrated = SessionMigrator.migrateLegacyBrokenSessionIfNeeded(this, webView, () -> {
+            if (isFinishing() || isDestroyed() || webView == null) return;
             Toast.makeText(this, "Sessão corrigida — faça login na sua conta Google.", Toast.LENGTH_LONG).show();
             webView.loadUrl(buildLoginUrl());
-        } else {
+        });
+        if (!migrated) {
             String initialUrl = resolveInitialUrl();
             Log.i(TAG, "Carregando URL inicial: " + initialUrl);
             webView.loadUrl(initialUrl);
@@ -166,10 +174,16 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
     }
 
     @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        clampPillIntoBounds();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         handler.removeCallbacksAndMessages(null);
-        KeepAliveService.setNetworkListener(null);
+        KeepAliveService.clearNetworkListenerIfMatches(this);
         closePopupDialog();
         if (webView != null) {
             webView.destroy();
@@ -271,18 +285,23 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         webView.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
+                    touchStartX = event.getRawX();
                     touchStartY = event.getRawY();
-                    isPulling = webView.getScrollY() == 0;
+                    isPulling = !isKeyboardVisible
+                            && webView.getScrollY() == 0
+                            && isAntigravityOrigin(webView.getUrl());
                     break;
                 case MotionEvent.ACTION_MOVE:
-                    if (isPulling && webView.getScrollY() > 0) {
+                    if (isPulling && (webView.getScrollY() > 0 || isKeyboardVisible)) {
                         isPulling = false;
                     }
                     break;
                 case MotionEvent.ACTION_UP:
-                    if (isPulling && webView.getScrollY() == 0) {
+                    if (isPulling && !isKeyboardVisible && webView.getScrollY() == 0
+                            && isAntigravityOrigin(webView.getUrl())) {
                         float deltaY = event.getRawY() - touchStartY;
-                        if (deltaY > pullThresholdPx) {
+                        float deltaX = Math.abs(event.getRawX() - touchStartX);
+                        if (deltaY > pullThresholdPx && deltaY > deltaX * 2f) {
                             Log.i(TAG, "Pull-to-refresh disparado pelo usuário.");
                             triggerHapticFeedback();
                             webView.reload();
@@ -290,8 +309,22 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                     }
                     isPulling = false;
                     break;
+                case MotionEvent.ACTION_CANCEL:
+                    isPulling = false;
+                    break;
             }
             return false;
+        });
+    }
+
+    private void clampPillIntoBounds() {
+        if (accountSwitcherButton == null || rootLayout == null) return;
+        accountSwitcherButton.post(() -> {
+            if (rootLayout.getWidth() <= 0 || rootLayout.getHeight() <= 0) return;
+            float maxX = Math.max(dpToPx(8), rootLayout.getWidth() - accountSwitcherButton.getWidth() - dpToPx(8));
+            float maxY = Math.max(dpToPx(8), rootLayout.getHeight() - accountSwitcherButton.getHeight() - dpToPx(8));
+            accountSwitcherButton.setX(Math.min(Math.max(dpToPx(8), accountSwitcherButton.getX()), maxX));
+            accountSwitcherButton.setY(Math.min(Math.max(dpToPx(8), accountSwitcherButton.getY()), maxY));
         });
     }
 
@@ -656,7 +689,7 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         }
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         String lastUrl = prefs.getString(KEY_LAST_URL, "");
-        if (lastUrl != null && lastUrl.startsWith(BASE_URL)
+        if (isAntigravityOrigin(lastUrl)
                 && !lastUrl.contains("error") && !lastUrl.contains("instance-disconnected")) {
             return lastUrl;
         }
@@ -683,8 +716,12 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                 .getString(KEY_LAST_ACCOUNT_EMAIL, "");
     }
 
+    private boolean isValidEmail(String email) {
+        return email != null && email.length() <= 254 && EMAIL_PATTERN.matcher(email).matches();
+    }
+
     private void saveLastAccountEmail(String email) {
-        if (email == null || !email.contains("@")) return;
+        if (!isValidEmail(email)) return;
         getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
                 .putString(KEY_LAST_ACCOUNT_EMAIL, email)
                 .apply();
@@ -706,7 +743,7 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
     }
 
     private void addSavedAccount(String email) {
-        if (email == null || !email.contains("@")) return;
+        if (!isValidEmail(email)) return;
         List<String> list = getSavedAccountsList();
         if (!list.contains(email)) {
             list.add(email);
@@ -975,12 +1012,21 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                 TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics()));
     }
 
+    private boolean allowBridgeEvent() {
+        long now = System.currentTimeMillis();
+        if (now - lastBridgeEventMs < 1500L) {
+            return false;
+        }
+        lastBridgeEventMs = now;
+        return true;
+    }
+
     private class AntigravityNativeBridge {
         @JavascriptInterface
         public void onAccountDetected(String email) {
-            if (email == null || !email.contains("@")) return;
+            if (!isValidEmail(email)) return;
             handler.post(() -> {
-                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                if (isFinishing() || isDestroyed() || !isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
                 if (pendingSwitchTargetEmail != null) {
                     String target = pendingSwitchTargetEmail;
                     pendingSwitchTargetEmail = null;
@@ -1000,8 +1046,9 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
 
         @JavascriptInterface
         public void onSocketClosed(int code) {
+            if (!allowBridgeEvent()) return;
             handler.post(() -> {
-                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                if (isFinishing() || isDestroyed() || !isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
                 Log.w(TAG, "[Bridge] WebSocket fechado (code=" + code + ").");
                 if (pendingSocketReconnectRunnable != null) {
                     handler.removeCallbacks(pendingSocketReconnectRunnable);
@@ -1013,8 +1060,9 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
 
         @JavascriptInterface
         public void onInstanceDisconnected(boolean clicked) {
+            if (!allowBridgeEvent()) return;
             handler.post(() -> {
-                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                if (isFinishing() || isDestroyed() || !isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
                 Log.w(TAG, "[Bridge] Instance disconnected detectado. Auto-clicado: " + clicked);
                 if (!clicked) {
                     webView.loadUrl(buildSelectorUrl(getLastAccountEmail()));
@@ -1024,8 +1072,9 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
 
         @JavascriptInterface
         public void onConnectingHangDetected() {
+            if (!allowBridgeEvent()) return;
             handler.post(() -> {
-                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                if (isFinishing() || isDestroyed() || !isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
                 Log.w(TAG, "[Bridge] Handshake travado por 100s. Voltando ao seletor.");
                 webView.loadUrl(buildSelectorUrl(getLastAccountEmail()));
             });
@@ -1038,17 +1087,16 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
             Uri uri = request.getUrl();
             String url = uri.toString();
             String scheme = uri.getScheme();
-            if (url.startsWith("about:blank") || url.startsWith("data:")) return false;
-            if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+            if ("about:blank".equals(url)) return false;
+            if (!"https".equalsIgnoreCase(scheme)) {
+                Log.w(TAG, "Esquema bloqueado na WebView principal: " + scheme);
                 return true;
             }
             String host = uri.getHost();
             if (isAllowedInAppHost(host)) {
                 return false;
             }
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, uri));
-            } catch (Exception ignored) {}
+            openInExternalBrowser(url);
             return true;
         }
 
@@ -1118,10 +1166,17 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
                     Uri uri = req.getUrl();
+                    String url = uri.toString();
+                    String scheme = uri.getScheme();
+                    if ("about:blank".equals(url)) return false;
+                    if (!"https".equalsIgnoreCase(scheme)) {
+                        Log.w(TAG, "Esquema bloqueado no popup OAuth: " + scheme);
+                        return true;
+                    }
                     if (isAllowedInAppHost(uri.getHost())) {
                         return false;
                     }
-                    openInExternalBrowser(uri.toString());
+                    openInExternalBrowser(url);
                     return true;
                 }
 

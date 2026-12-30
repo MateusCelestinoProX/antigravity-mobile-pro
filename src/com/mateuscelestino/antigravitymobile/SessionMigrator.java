@@ -2,6 +2,8 @@ package com.mateuscelestino.antigravitymobile;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.webkit.CookieManager;
 import android.webkit.WebStorage;
@@ -10,13 +12,10 @@ import android.webkit.WebView;
 /**
  * Gerenciador seguro de sessão do Google Antigravity.
  *
- * Em versões anteriores (<= 3.0.0-pro), cookies estáticos de assets/session_cookies.json
- * eram injetados diretamente no CookieManager — incluindo cookies __Host-* com atributo Domain,
- * o que viola a RFC 6265 e corrompe a sessão no Chromium/WebView, além de expor credenciais.
- *
- * A partir da v3.1.0-pro:
+ * A partir da v3.1.0-pro / v3.2.0-pro:
  * - Nenhum cookie é embutido ou injetado a partir de assets.
- * - Uma migração única limpa apenas cookies legados potencialmente corrompidos.
+ * - Uma migração única limpa cookies legados corrompidos e aguarda o callback
+ *   assíncrono na main thread antes de carregar a tela de login (evita race condition).
  * - Todo login ocorre de forma oficial e interativa via accounts.google.com.
  */
 public class SessionMigrator {
@@ -25,35 +24,38 @@ public class SessionMigrator {
     private static final String KEY_AUTH_SCHEMA_VERSION = "auth_schema_version";
     private static final String KEY_LAST_URL = "last_workspace_url";
     private static final String KEY_LAST_ACCOUNT_EMAIL = "last_account_email";
-    private static final int CURRENT_AUTH_SCHEMA = 310;
+    private static final int CURRENT_AUTH_SCHEMA = 320;
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
 
     /**
-     * Garante estado limpo na primeira execução da v3.1.0-pro para eliminar
+     * Garante estado limpo na primeira execução da v3.2.0-pro para eliminar
      * cookies corrompidos injetados por versões antigas.
+     * Sempre executa {@code onComplete} na main thread após concluir a limpeza.
      */
-    public static boolean migrateLegacyBrokenSessionIfNeeded(Context context, WebView webView) {
+    public static boolean migrateLegacyBrokenSessionIfNeeded(
+            Context context,
+            WebView webView,
+            Runnable onComplete
+    ) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         int savedVersion = prefs.getInt(KEY_AUTH_SCHEMA_VERSION, 0);
         if (savedVersion >= CURRENT_AUTH_SCHEMA) {
             return false;
         }
 
-        Log.i(TAG, "Executando migração única v3.1.0: limpando jar legado de cookies corrompidos.");
-        clearAllSessionData(context, webView, false);
+        Log.i(TAG, "Executando migração única v3.2.0: limpando jar legado de cookies.");
         prefs.edit()
                 .putInt(KEY_AUTH_SCHEMA_VERSION, CURRENT_AUTH_SCHEMA)
                 .remove(KEY_LAST_URL)
                 .apply();
+        clearAllSessionData(context, webView, false, onComplete);
         return true;
     }
 
     /**
      * Limpa completamente cookies, WebStorage e cache para um login Google limpo.
+     * Garante que {@code onComplete} seja invocado na main thread.
      */
-    public static void clearAllSessionData(Context context, WebView webView, boolean clearSavedAccountLabel) {
-        clearAllSessionData(context, webView, clearSavedAccountLabel, null);
-    }
-
     public static void clearAllSessionData(
             Context context,
             WebView webView,
@@ -90,15 +92,20 @@ public class SessionMigrator {
             cm.removeAllCookies(value -> {
                 cm.flush();
                 Log.i(TAG, "Cookies e armazenamento limpos com sucesso (removed=" + value + ").");
-                if (onComplete != null) {
-                    onComplete.run();
-                }
+                postToMain(onComplete);
             });
         } catch (Exception e) {
             Log.e(TAG, "Erro ao limpar sessão: " + e.getMessage());
-            if (onComplete != null) {
-                onComplete.run();
-            }
+            postToMain(onComplete);
+        }
+    }
+
+    private static void postToMain(Runnable runnable) {
+        if (runnable == null) return;
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            runnable.run();
+        } else {
+            MAIN_HANDLER.post(runnable);
         }
     }
 

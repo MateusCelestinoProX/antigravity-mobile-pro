@@ -20,7 +20,7 @@ if [ -z "${KS_PATH:-}" ] || [ ! -f "$KS_PATH" ]; then
   exit 1
 fi
 
-echo "=== Building Google Antigravity Android (v3.1.0-pro) ==="
+echo "=== Building Google Antigravity Android (v3.2.0-pro) ==="
 rm -rf build/classes build/dex build/gen build/compiled_res.zip build/app-res.apk build/app-with-dex.apk
 mkdir -p build/classes build/dex build/gen dist
 
@@ -47,10 +47,13 @@ cp build/app-res.apk build/app-with-dex.apk
 
 $BUILD_TOOLS/zipalign -p -f 4 build/app-with-dex.apk dist/antigravity-mobile-pro-aligned.apk
 
+export KS_PASS
+export KEY_PASS="${KEY_PASS:-$KS_PASS}"
+
 $BUILD_TOOLS/apksigner sign --ks "$KS_PATH" \
   --ks-key-alias "$KS_ALIAS" \
-  --ks-pass "pass:$KS_PASS" \
-  --key-pass "pass:${KEY_PASS:-$KS_PASS}" \
+  --ks-pass "env:KS_PASS" \
+  --key-pass "env:KEY_PASS" \
   --v1-signing-enabled true \
   --v2-signing-enabled true \
   --v3-signing-enabled true \

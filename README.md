@@ -1,6 +1,14 @@
-# Google Antigravity Mobile Pro (`v3.1.0-pro`)
+# Google Antigravity Mobile Pro (`v3.2.0-pro`)
 
 Cliente Android nativo endurecido para **Google Antigravity** (`https://antigravity.google.com/`), com suporte completo a login Google OAuth/SSO, popups de autenticação, gerenciamento seguro de contas e `KeepAliveService`.
+
+## Correções da Auditoria (`v3.2.0-pro`)
+
+- **Eliminada race condition no startup:** `SessionMigrator.migrateLegacyBrokenSessionIfNeeded()` agora só carrega `ServiceLogin` após concluir `CookieManager.removeAllCookies()` na main thread.
+- **Hardening de WebView & popups OAuth:** bloqueado esquema `data:` no frame principal e esquemas não-HTTPS no popup OAuth (mantendo `about:blank` transitório).
+- **Bridge nativa endurecida:** validação estrita de e-mail por regex, rate limiting e proteção contra callbacks após `onDestroy()`.
+- **UX & estabilidade:** pull-to-refresh restrito a `antigravity.google.com` com filtro de direção vertical, reposicionamento da pílula em `onConfigurationChanged`, limpeza segura de `NetworkStateListener` e `install_apk.sh` exigindo `-s <serial>` quando há múltiplos dispositivos ADB.
+- **Pipeline seguro:** `build_apk.sh` usa `env:KS_PASS` / `env:KEY_PASS` (sem senhas nos argumentos do processo).
 
 ## Correções da Auditoria (`v3.1.0-pro`)
 
