@@ -2,9 +2,12 @@
 build/
 dist/
 *.idsig
+*.apk
 
 # Sensitive Credentials & Local Keystores
 *.keystore
+*.jks
+*.env
 assets/session_cookies.json
 
 # IDE & OS Files

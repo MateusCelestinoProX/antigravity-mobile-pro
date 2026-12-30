@@ -1,70 +1,122 @@
 package com.mateuscelestino.antigravitymobile;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Log;
 import android.webkit.CookieManager;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import android.webkit.WebStorage;
+import android.webkit.WebView;
 
+/**
+ * Gerenciador seguro de sessão do Google Antigravity.
+ *
+ * Em versões anteriores (<= 3.0.0-pro), cookies estáticos de assets/session_cookies.json
+ * eram injetados diretamente no CookieManager — incluindo cookies __Host-* com atributo Domain,
+ * o que viola a RFC 6265 e corrompe a sessão no Chromium/WebView, além de expor credenciais.
+ *
+ * A partir da v3.1.0-pro:
+ * - Nenhum cookie é embutido ou injetado a partir de assets.
+ * - Uma migração única limpa apenas cookies legados potencialmente corrompidos.
+ * - Todo login ocorre de forma oficial e interativa via accounts.google.com.
+ */
 public class SessionMigrator {
-    private static final String TAG = "AntigravitySessionMigrator";
+    private static final String TAG = "AntigravitySession";
+    private static final String PREFS_NAME = "antigravity_prefs";
+    private static final String KEY_AUTH_SCHEMA_VERSION = "auth_schema_version";
+    private static final String KEY_LAST_URL = "last_workspace_url";
+    private static final String KEY_LAST_ACCOUNT_EMAIL = "last_account_email";
+    private static final int CURRENT_AUTH_SCHEMA = 310;
 
-    public static void applySessionCookies(Context context) {
+    /**
+     * Garante estado limpo na primeira execução da v3.1.0-pro para eliminar
+     * cookies corrompidos injetados por versões antigas.
+     */
+    public static boolean migrateLegacyBrokenSessionIfNeeded(Context context, WebView webView) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        int savedVersion = prefs.getInt(KEY_AUTH_SCHEMA_VERSION, 0);
+        if (savedVersion >= CURRENT_AUTH_SCHEMA) {
+            return false;
+        }
+
+        Log.i(TAG, "Executando migração única v3.1.0: limpando jar legado de cookies corrompidos.");
+        clearAllSessionData(context, webView, false);
+        prefs.edit()
+                .putInt(KEY_AUTH_SCHEMA_VERSION, CURRENT_AUTH_SCHEMA)
+                .remove(KEY_LAST_URL)
+                .apply();
+        return true;
+    }
+
+    /**
+     * Limpa completamente cookies, WebStorage e cache para um login Google limpo.
+     */
+    public static void clearAllSessionData(Context context, WebView webView, boolean clearSavedAccountLabel) {
+        clearAllSessionData(context, webView, clearSavedAccountLabel, null);
+    }
+
+    public static void clearAllSessionData(
+            Context context,
+            WebView webView,
+            boolean clearSavedAccountLabel,
+            Runnable onComplete
+    ) {
         try {
-            CookieManager cookieManager = CookieManager.getInstance();
-            cookieManager.setAcceptCookie(true);
-
-            // PRESERVAÇÃO ESTRITA: Se o WebView já possui credenciais ativas do smartphone,
-            // NUNCA sobrescrever. Respeita rigorosamente a sessão local salva.
-            String existingCookies = cookieManager.getCookie("https://antigravity.google.com");
-            if (existingCookies != null && (existingCookies.contains("SID=") || existingCookies.contains("OSID="))) {
-                Log.i(TAG, "Sessão já ativa e válida no WebView. Credenciais locais do smartphone preservadas.");
-                return;
+            SharedPreferences.Editor editor = context
+                    .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .remove(KEY_LAST_URL);
+            if (clearSavedAccountLabel) {
+                editor.remove(KEY_LAST_ACCOUNT_EMAIL);
             }
+            editor.apply();
 
-            InputStream is = null;
             try {
-                is = context.getAssets().open("session_cookies.json");
+                WebStorage.getInstance().deleteAllData();
             } catch (Exception e) {
-                Log.d(TAG, "session_cookies.json não encontrado nos assets locais. Ignorando injeção prévia.");
-                return;
-            }
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            int read = is.read(buffer);
-            is.close();
-
-            if (read <= 0) return;
-
-            String jsonStr = new String(buffer, StandardCharsets.UTF_8);
-            JSONArray array = new JSONArray(jsonStr);
-
-            for (int i = 0; i < array.length(); i++) {
-                JSONObject obj = array.getJSONObject(i);
-                String name = obj.getString("name");
-                String value = obj.getString("value");
-                String domain = obj.getString("domain");
-                String path = obj.optString("path", "/");
-                boolean secure = obj.optBoolean("secure", true);
-                boolean httpOnly = obj.optBoolean("httpOnly", false);
-
-                StringBuilder sb = new StringBuilder();
-                sb.append(name).append("=").append(value).append("; ");
-                sb.append("domain=").append(domain).append("; ");
-                sb.append("path=").append(path);
-                if (secure) sb.append("; Secure");
-                if (httpOnly) sb.append("; HttpOnly");
-
-                String targetUrl = domain.startsWith(".") ? "https://" + domain.substring(1) : "https://" + domain;
-                cookieManager.setCookie(targetUrl, sb.toString());
+                Log.w(TAG, "Falha ao limpar WebStorage: " + e.getMessage());
             }
 
-            cookieManager.flush();
-            Log.i(TAG, "Sessão migrada com sucesso: " + array.length() + " cookies oficiais injetados.");
+            if (webView != null) {
+                try {
+                    webView.clearCache(true);
+                    webView.clearHistory();
+                } catch (Exception e) {
+                    Log.w(TAG, "Falha ao limpar cache/histórico da WebView: " + e.getMessage());
+                }
+            }
+
+            CookieManager cm = CookieManager.getInstance();
+            cm.setAcceptCookie(true);
+            cm.removeAllCookies(value -> {
+                cm.flush();
+                Log.i(TAG, "Cookies e armazenamento limpos com sucesso (removed=" + value + ").");
+                if (onComplete != null) {
+                    onComplete.run();
+                }
+            });
         } catch (Exception e) {
-            Log.e(TAG, "Erro ao migrar cookies de sessão: " + e.getMessage(), e);
+            Log.e(TAG, "Erro ao limpar sessão: " + e.getMessage());
+            if (onComplete != null) {
+                onComplete.run();
+            }
+        }
+    }
+
+    /**
+     * Verifica se já existe algum cookie de sessão Google presente para o domínio.
+     */
+    public static boolean hasGoogleSessionCookies() {
+        try {
+            String cookies = CookieManager.getInstance().getCookie("https://antigravity.google.com");
+            if (cookies == null || cookies.isEmpty()) {
+                return false;
+            }
+            return cookies.contains("SID=")
+                    || cookies.contains("__Secure-1PSID=")
+                    || cookies.contains("__Secure-3PSID=")
+                    || cookies.contains("OSID=");
+        } catch (Exception e) {
+            return false;
         }
     }
 }

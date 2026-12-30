@@ -1,24 +1,41 @@
 package com.mateuscelestino.antigravitymobile;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Rect;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Message;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.text.InputType;
 import android.util.Log;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.Window;
+import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.SslErrorHandler;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -26,416 +43,717 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.ProgressBar;
-import android.widget.Toast;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.view.Gravity;
-import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.ForegroundColorSpan;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
-import com.mateuscelestino.antigravitymobile.KeepAliveService;
-import com.mateuscelestino.antigravitymobile.MainActivity;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
+import android.widget.Toast;
 
-/* loaded from: classes.dex */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class MainActivity extends Activity implements KeepAliveService.NetworkStateListener {
-    private static final String BASE_URL = "https://antigravity.google.com/";
-    private static final String DEFAULT_ACCOUNT_EMAIL = "mateuscelestinopro@gmail.com";
-    private static final String KEY_ALL_ACCOUNTS = "all_saved_accounts";
-    private static final String DEFAULT_ACCOUNTS_SEED = "mateuscelestinopro@gmail.com;mateusgomes6667@gmail.com;serjaoberranteiro0111@gmail.com;carlinhosamacavalos19@gmail.com;drogadinhoodaalameda@gmail.com;senhorelrond@gmail.com;senhoragaladriel3@gmail.com;mcp6667@proton.me";
-    private static final int FILE_CHOOSER_REQUEST_CODE = 2026;
-    private static final String KEY_LAST_ACCOUNT_EMAIL = "last_account_email";
-    private static final String KEY_LAST_AUTHUSER = "last_authuser";
-    private static final String KEY_LAST_URL = "last_workspace_url";
-    private static final String PREFS_NAME = "antigravity_prefs";
-    private static final float PULL_THRESHOLD_DP = 130.0f;
     private static final String TAG = "AntigravityMainActivity";
-    private ValueCallback<Uri[]> filePathCallback;
-    private Handler handler;
-    private ProgressBar progressBar;
-    private float pullThresholdPx;
-    private Vibrator vibrator;
+    private static final String BASE_URL = "https://antigravity.google.com/";
+    private static final String SERVICE_LOGIN_URL = "https://accounts.google.com/ServiceLogin?continue=";
+    private static final String ACCOUNT_CHOOSER_URL = "https://accounts.google.com/AccountChooser?continue=";
+    private static final String ADD_SESSION_URL = "https://accounts.google.com/AddSession?continue=";
+
+    private static final String PREFS_NAME = "antigravity_prefs";
+    private static final String KEY_LAST_URL = "last_workspace_url";
+    private static final String KEY_LAST_ACCOUNT_EMAIL = "last_account_email";
+    private static final String KEY_ALL_ACCOUNTS = "all_saved_accounts";
+    private static final String KEY_PILL_X = "pill_pos_x";
+    private static final String KEY_PILL_Y = "pill_pos_y";
+
+    private static final String[] ALLOWED_IN_APP_DOMAINS = new String[]{
+            "google.com",
+            "google.com.br",
+            "googleapis.com",
+            "googleusercontent.com",
+            "gstatic.com",
+            "accounts.youtube.com",
+            "youtube.com",
+            "withgoogle.com",
+            "ggpht.com",
+            "1e100.net"
+    };
+
+    private static final int FILE_CHOOSER_REQUEST_CODE = 2026;
+    private static final float PULL_THRESHOLD_DP = 110f;
+
+    private RelativeLayout rootLayout;
     private WebView webView;
+    private ProgressBar progressBar;
     private TextView accountSwitcherButton;
-    private float touchStartY = 0.0f;
-    private boolean isPulling = false;
-    private boolean isReconnecting = false;
-    private long lastReconnectTime = 0;
-    private boolean isInitialStartup = true;
+    private ValueCallback<Uri[]> filePathCallback;
+    private Dialog popupDialog;
+    private WebView popupWebView;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean isActivityVisible = false;
     private boolean pendingReconnectOnResume = false;
+    private boolean isReconnecting = false;
+    private boolean isInitialStartup = true;
+    private boolean isKeyboardVisible = false;
+    private long lastReconnectTime = 0L;
+    private String pendingSwitchTargetEmail = null;
 
-    @Override // android.app.Activity
-    protected void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        configureWindowDecorations();
+    private float touchStartY = 0f;
+    private boolean isPulling = false;
+    private float pullThresholdPx = 0f;
+
+    private Runnable pendingSocketReconnectRunnable;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        this.pullThresholdPx = getResources().getDisplayMetrics().density * PULL_THRESHOLD_DP;
-        this.vibrator = (Vibrator) getSystemService("vibrator");
-        this.webView = (WebView) findViewById(R.id.webview);
-        this.progressBar = (ProgressBar) findViewById(R.id.progress_bar);
-        this.handler = new Handler(Looper.getMainLooper());
-        startPersistentService();
+
+        rootLayout = findViewById(R.id.root_layout);
+        webView = findViewById(R.id.webview);
+        progressBar = findViewById(R.id.progress_bar);
+        pullThresholdPx = dpToPx((int) PULL_THRESHOLD_DP);
+
+        configureWindowDecorations();
         configureWebView();
         configureTouchAndGestures();
         setupAccountSwitcherButton();
-        if (bundle == null) {
-            String resolveInitialUrl = resolveInitialUrl();
-            Log.i(TAG, "Carregando URL inicial com última conta ativa: " + resolveInitialUrl);
-            this.webView.loadUrl(resolveInitialUrl);
-            this.handler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    if (MainActivity.this.isActivityVisible) {
-                        MainActivity.this.showAccountSelectorDialog(true);
-                    }
-                }
-            }, 500L);
+        setupKeyboardVisibilityListener();
+        startPersistentService();
+        KeepAliveService.setNetworkListener(this);
+
+        boolean migrated = SessionMigrator.migrateLegacyBrokenSessionIfNeeded(this, webView);
+        if (migrated) {
+            Toast.makeText(this, "Sessão corrigida — faça login na sua conta Google.", Toast.LENGTH_LONG).show();
+            webView.loadUrl(buildLoginUrl());
         } else {
-            this.webView.restoreState(bundle);
+            String initialUrl = resolveInitialUrl();
+            Log.i(TAG, "Carregando URL inicial: " + initialUrl);
+            webView.loadUrl(initialUrl);
         }
-        startWatchdogLoop();
+
         startStealthRadioKeepAlive();
     }
 
-    private int dpToPx(int dp) {
-        return (int) (getResources().getDisplayMetrics().density * dp);
-    }
-
-    private void setupAccountSwitcherButton() {
-        RelativeLayout rootLayout = (RelativeLayout) findViewById(R.id.root_layout);
-        if (rootLayout == null) return;
-
-        this.accountSwitcherButton = new TextView(this);
-        updateAccountSwitcherButtonText(getLastAccountEmail());
-        this.accountSwitcherButton.setTextColor(0xFFF8FAFC);
-        this.accountSwitcherButton.setTextSize(12.5f);
-        this.accountSwitcherButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-
-        // Formato elegante em Widget de cápsula com cor secundária vermelha
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setColor(0xF00D1117);
-        bg.setCornerRadius(dpToPx(22));
-        bg.setStroke(dpToPx(2), 0xFFEF4444);
-        this.accountSwitcherButton.setBackground(bg);
-
-        int padH = dpToPx(16);
-        int padV = dpToPx(9);
-        this.accountSwitcherButton.setPadding(padH, padV, padH, padV);
-
-        // Posicionamento no cantinho inferior direito com margem de segurança
-        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
-        params.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-        params.bottomMargin = dpToPx(32);
-        params.rightMargin = dpToPx(16);
-        this.accountSwitcherButton.setLayoutParams(params);
-        if (Build.VERSION.SDK_INT >= 21) {
-            this.accountSwitcherButton.setElevation(dpToPx(10));
+    @Override
+    protected void onResume() {
+        super.onResume();
+        isActivityVisible = true;
+        if (webView != null) {
+            webView.onResume();
+            webView.resumeTimers();
         }
-
-        this.accountSwitcherButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                triggerHapticFeedback();
-                showAccountSelectorDialog(false);
-            }
-        });
-
-        rootLayout.addView(this.accountSwitcherButton);
-    }
-
-    private void updateAccountSwitcherButtonText(String email) {
-        if (this.accountSwitcherButton == null) return;
-        String display = email;
-        if (display.contains("@")) {
-            display = display.substring(0, display.indexOf("@"));
+        if (pendingReconnectOnResume) {
+            pendingReconnectOnResume = false;
+            Log.i(TAG, "Executando reconexão pendente ao retornar ao primeiro plano.");
+            performSmartReconnect();
         }
-        if (display.length() > 14) {
-            display = display.substring(0, 14) + "…";
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        isActivityVisible = false;
+        if (webView != null) {
+            webView.onPause();
         }
-        String icon = "👤 ";
-        String arrow = " ▾";
-        String fullText = icon + display + arrow;
-        SpannableString spannable = new SpannableString(fullText);
-        int iconLen = icon.length();
-        int arrowLen = arrow.length();
-        // Ícone e seta na cor secundária vermelha, texto em branco acetinado
-        spannable.setSpan(new ForegroundColorSpan(0xFFEF4444), 0, iconLen, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        spannable.setSpan(new ForegroundColorSpan(0xFFF8FAFC), iconLen, fullText.length() - arrowLen, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        spannable.setSpan(new ForegroundColorSpan(0xFFEF4444), fullText.length() - arrowLen, fullText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        this.accountSwitcherButton.setText(spannable);
+        CookieManager.getInstance().flush();
     }
 
-    private List<String> getSavedAccountsList() {
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, 0);
-        String raw = prefs.getString(KEY_ALL_ACCOUNTS, DEFAULT_ACCOUNTS_SEED);
-        Set<String> set = new LinkedHashSet<>();
-
-        String last = getLastAccountEmail();
-        if (last != null && !last.isEmpty()) {
-            set.add(last.trim().toLowerCase());
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        handler.removeCallbacksAndMessages(null);
+        KeepAliveService.setNetworkListener(null);
+        closePopupDialog();
+        if (webView != null) {
+            webView.destroy();
         }
-
-        if (raw != null) {
-            String[] parts = raw.split(";");
-            for (String p : parts) {
-                String clean = p.trim().toLowerCase();
-                if (!clean.isEmpty() && clean.contains("@")) {
-                    set.add(clean);
-                }
-            }
-        }
-        return new ArrayList<>(set);
     }
 
-    public void addSavedAccount(String email) {
-        if (email == null || !email.contains("@")) return;
-        String clean = email.trim().toLowerCase();
-        List<String> list = getSavedAccountsList();
-        if (!list.contains(clean)) {
-            list.add(clean);
-        }
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < list.size(); i++) {
-            if (i > 0) sb.append(";");
-            sb.append(list.get(i));
-        }
-        getSharedPreferences(PREFS_NAME, 0).edit().putString(KEY_ALL_ACCOUNTS, sb.toString()).apply();
-    }
-
-    public void selectAndLoadAccount(String email) {
-        if (email == null || email.trim().isEmpty()) return;
-        String clean = email.trim().toLowerCase();
-        saveLastAccountEmail(clean);
-        addSavedAccount(clean);
-        updateAccountSwitcherButtonText(clean);
-        String targetUrl = buildSelectorUrl(clean);
-        Log.i(TAG, "Alternando para conta: " + clean + " -> " + targetUrl);
-        this.webView.loadUrl(targetUrl);
-    }
-
-    public void showAccountSelectorDialog(final boolean isInitial) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
-
-        LinearLayout container = new LinearLayout(this);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setBackgroundColor(0xFF0B0F19);
-        int p = dpToPx(18);
-        container.setPadding(p, p, p, p);
-
-        TextView titleView = new TextView(this);
-        titleView.setText("Google Antigravity");
-        titleView.setTextColor(0xFFFFFFFF);
-        titleView.setTextSize(20.0f);
-        titleView.setTypeface(null, Typeface.BOLD);
-        container.addView(titleView);
-
-        TextView subView = new TextView(this);
-        subView.setText("Selecione a conta para acessar o workspace:");
-        subView.setTextColor(0xFF94A3B8);
-        subView.setTextSize(13.5f);
-        subView.setPadding(0, dpToPx(4), 0, dpToPx(14));
-        container.addView(subView);
-
-        ScrollView scrollView = new ScrollView(this);
-        LinearLayout listLayout = new LinearLayout(this);
-        listLayout.setOrientation(LinearLayout.VERTICAL);
-
-        final String currentActive = getLastAccountEmail();
-        final List<String> accounts = getSavedAccountsList();
-        final AlertDialog dialog = builder.setView(container).create();
-
-        for (final String acc : accounts) {
-            final boolean isCurrent = acc.equalsIgnoreCase(currentActive);
-            LinearLayout itemLayout = new LinearLayout(this);
-            itemLayout.setOrientation(LinearLayout.HORIZONTAL);
-            itemLayout.setGravity(Gravity.CENTER_VERTICAL);
-
-            GradientDrawable itemBg = new GradientDrawable();
-            if (isCurrent) {
-                itemBg.setColor(0xFF1E293B);
-                itemBg.setStroke(dpToPx(1), 0xFFEF4444);
-            } else {
-                itemBg.setColor(0xFF131C2E);
-                itemBg.setStroke(dpToPx(1), 0xFF243248);
-            }
-            itemBg.setCornerRadius(dpToPx(12));
-            itemLayout.setBackground(itemBg);
-
-            int itemPad = dpToPx(12);
-            itemLayout.setPadding(itemPad, itemPad, itemPad, itemPad);
-
-            LinearLayout.LayoutParams itemLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            );
-            itemLp.bottomMargin = dpToPx(8);
-            itemLayout.setLayoutParams(itemLp);
-
-            TextView emailView = new TextView(this);
-            emailView.setText(acc);
-            emailView.setTextColor(isCurrent ? 0xFFEF4444 : 0xFFF1F5F9);
-            emailView.setTextSize(13.5f);
-            emailView.setTypeface(null, isCurrent ? Typeface.BOLD : Typeface.NORMAL);
-
-            LinearLayout.LayoutParams emailLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f);
-            emailView.setLayoutParams(emailLp);
-            itemLayout.addView(emailView);
-
-            if (isCurrent) {
-                TextView badge = new TextView(this);
-                badge.setText("ÚLTIMA USADA");
-                badge.setTextColor(0xFFEF4444);
-                badge.setTextSize(9.5f);
-                badge.setTypeface(null, Typeface.BOLD);
-
-                GradientDrawable badgeBg = new GradientDrawable();
-                badgeBg.setColor(0x33EF4444);
-                badgeBg.setCornerRadius(dpToPx(6));
-                badge.setBackground(badgeBg);
-                badge.setPadding(dpToPx(6), dpToPx(2), dpToPx(6), dpToPx(2));
-                itemLayout.addView(badge);
-            }
-
-            itemLayout.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    triggerHapticFeedback();
-                    dialog.dismiss();
-                    selectAndLoadAccount(acc);
-                }
-            });
-
-            listLayout.addView(itemLayout);
-        }
-
-        TextView addBtn = new TextView(this);
-        addBtn.setText("+ Conectar com outro e-mail");
-        addBtn.setTextColor(0xFFEF4444);
-        addBtn.setTextSize(13.5f);
-        addBtn.setGravity(Gravity.CENTER);
-        addBtn.setPadding(dpToPx(12), dpToPx(10), dpToPx(12), dpToPx(10));
-        addBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                dialog.dismiss();
-                showAddAccountInputDialog();
-            }
-        });
-        listLayout.addView(addBtn);
-
-        scrollView.addView(listLayout);
-        container.addView(scrollView);
-
-        dialog.show();
-    }
-
-    private void showAddAccountInputDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
-        builder.setTitle("Adicionar Conta Google");
-
-        final EditText input = new EditText(this);
-        input.setHint("exemplo@gmail.com");
-        input.setTextColor(0xFFFFFFFF);
-        input.setHintTextColor(0xFF64748B);
-        input.setSingleLine(true);
-        input.setInputType(android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        int p = dpToPx(16);
-        input.setPadding(p, p, p, p);
-        builder.setView(input);
-
-        builder.setPositiveButton("Acessar", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                String val = input.getText().toString();
-                if (val != null && val.contains("@")) {
-                    selectAndLoadAccount(val.trim());
-                }
-            }
-        });
-        builder.setNegativeButton("Cancelar", null);
-        builder.show();
-    }
-
-    private String resolveInitialUrl() {
-        String string = getSharedPreferences(PREFS_NAME, 0).getString(KEY_LAST_URL, null);
-        String lastAccountEmail = getLastAccountEmail();
-        if (string != null && !string.isEmpty()) {
-            if (string.contains("error") || string.contains("instance-disconnected")) {
-                return buildSelectorUrl(lastAccountEmail);
-            }
-            return string;
-        }
-        return buildSelectorUrl(lastAccountEmail);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public String buildSelectorUrl(String str) {
-        if (str != null && !str.trim().isEmpty()) {
-            try {
-                return "https://antigravity.google.com/?authuser=" + URLEncoder.encode(str.trim(), StandardCharsets.UTF_8.toString());
-            } catch (Exception e) {
-                return "https://antigravity.google.com/?authuser=" + str.trim();
-            }
-        }
-        return BASE_URL;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public String getLastAccountEmail() {
-        return getSharedPreferences(PREFS_NAME, 0).getString(KEY_LAST_ACCOUNT_EMAIL, DEFAULT_ACCOUNT_EMAIL);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void saveLastAccountEmail(String str) {
-        if (str == null || str.trim().isEmpty() || !str.contains("@")) {
+    @Override
+    public void onBackPressed() {
+        if (popupWebView != null && popupWebView.canGoBack()) {
+            popupWebView.goBack();
             return;
         }
-        String trim = str.trim().toLowerCase();
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, 0);
-        if (!trim.equalsIgnoreCase(sharedPreferences.getString(KEY_LAST_ACCOUNT_EMAIL, ""))) {
-            Log.i(TAG, "Última conta atualizada e persistida: " + trim);
-            sharedPreferences.edit().putString(KEY_LAST_ACCOUNT_EMAIL, trim).apply();
-            addSavedAccount(trim);
-            updateAccountSwitcherButtonText(trim);
+        if (popupDialog != null && popupDialog.isShowing()) {
+            closePopupDialog();
+            return;
+        }
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            moveTaskToBack(true);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
+            if (filePathCallback == null) return;
+            Uri[] results = null;
+            if (resultCode == RESULT_OK && data != null) {
+                String dataString = data.getDataString();
+                if (dataString != null) {
+                    results = new Uri[]{Uri.parse(dataString)};
+                } else if (data.getClipData() != null) {
+                    int count = data.getClipData().getItemCount();
+                    results = new Uri[count];
+                    for (int i = 0; i < count; i++) {
+                        results[i] = data.getClipData().getItemAt(i).getUri();
+                    }
+                }
+            }
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
         }
     }
 
     private void configureWindowDecorations() {
-        Window window = getWindow();
-        window.clearFlags(67108864);
-        window.addFlags(Integer.MIN_VALUE);
-        window.setStatusBarColor(-16777216);
-        window.setNavigationBarColor(-16777216);
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.setDecorFitsSystemWindows(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(Color.parseColor("#0D1117"));
+            getWindow().setNavigationBarColor(Color.parseColor("#0D1117"));
+        }
+    }
+
+    private void applyHardenedWebSettings(WebView targetWebView) {
+        WebSettings settings = targetWebView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(true);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        }
+
+        // Remove "; wv" e "Version/x.y" para evitar falsos bloqueios disallowed_useragent no OAuth Google
+        String ua = settings.getUserAgentString();
+        if (ua != null) {
+            String cleaned = ua
+                    .replace("; wv", "")
+                    .replaceAll("Version/\\d+\\.\\d+\\s*", "")
+                    .replaceAll("\\s{2,}", " ")
+                    .trim();
+            settings.setUserAgentString(cleaned);
+        }
+
+        CookieManager cookieManager = CookieManager.getInstance();
+        cookieManager.setAcceptCookie(true);
+        cookieManager.setAcceptThirdPartyCookies(targetWebView, true);
+    }
+
+    private void configureWebView() {
+        applyHardenedWebSettings(webView);
+        webView.setBackgroundColor(Color.parseColor("#0D1117"));
+        webView.addJavascriptInterface(new AntigravityNativeBridge(), "AntigravityNative");
+        webView.setWebViewClient(new AntigravityWebViewClient());
+        webView.setWebChromeClient(new AntigravityWebChromeClient());
+    }
+
+    private void configureTouchAndGestures() {
+        webView.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    touchStartY = event.getRawY();
+                    isPulling = webView.getScrollY() == 0;
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (isPulling && webView.getScrollY() > 0) {
+                        isPulling = false;
+                    }
+                    break;
+                case MotionEvent.ACTION_UP:
+                    if (isPulling && webView.getScrollY() == 0) {
+                        float deltaY = event.getRawY() - touchStartY;
+                        if (deltaY > pullThresholdPx) {
+                            Log.i(TAG, "Pull-to-refresh disparado pelo usuário.");
+                            triggerHapticFeedback();
+                            webView.reload();
+                        }
+                    }
+                    isPulling = false;
+                    break;
+            }
+            return false;
+        });
+    }
+
+    private void setupAccountSwitcherButton() {
+        accountSwitcherButton = new TextView(this);
+        updateAccountSwitcherButtonText();
+        accountSwitcherButton.setTextColor(Color.WHITE);
+        accountSwitcherButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        accountSwitcherButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        accountSwitcherButton.setElevation(dpToPx(8));
+
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#E61A1D24"));
+        bg.setCornerRadius(dpToPx(20));
+        bg.setStroke(dpToPx(1), Color.parseColor("#FF3B82F6"));
+        accountSwitcherButton.setBackground(bg);
+
+        int padH = dpToPx(12);
+        int padV = dpToPx(7);
+        accountSwitcherButton.setPadding(padH, padV, padH, padV);
+
+        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        params.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        params.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        params.topMargin = dpToPx(58);
+        params.rightMargin = dpToPx(12);
+        accountSwitcherButton.setLayoutParams(params);
+
+        rootLayout.addView(accountSwitcherButton);
+
+        accountSwitcherButton.post(() -> {
+            SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            if (prefs.contains(KEY_PILL_X) && prefs.contains(KEY_PILL_Y)) {
+                float savedX = prefs.getFloat(KEY_PILL_X, -1f);
+                float savedY = prefs.getFloat(KEY_PILL_Y, -1f);
+                if (savedX >= 0 && savedY >= 0 && rootLayout.getWidth() > 0 && rootLayout.getHeight() > 0) {
+                    float maxX = Math.max(dpToPx(8), rootLayout.getWidth() - accountSwitcherButton.getWidth() - dpToPx(8));
+                    float maxY = Math.max(dpToPx(8), rootLayout.getHeight() - accountSwitcherButton.getHeight() - dpToPx(8));
+                    accountSwitcherButton.setX(Math.min(Math.max(dpToPx(8), savedX), maxX));
+                    accountSwitcherButton.setY(Math.min(Math.max(dpToPx(8), savedY), maxY));
+                }
+            }
+        });
+
+        accountSwitcherButton.setOnTouchListener(new View.OnTouchListener() {
+            private float dX, dY;
+            private float downRawX, downRawY;
+            private boolean isDragging = false;
+            private final float touchSlop = dpToPx(8);
+
+            @Override
+            public boolean onTouch(View view, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downRawX = event.getRawX();
+                        downRawY = event.getRawY();
+                        dX = view.getX() - event.getRawX();
+                        dY = view.getY() - event.getRawY();
+                        isDragging = false;
+                        return true;
+
+                    case MotionEvent.ACTION_MOVE:
+                        float moveX = Math.abs(event.getRawX() - downRawX);
+                        float moveY = Math.abs(event.getRawY() - downRawY);
+                        if (!isDragging && (moveX > touchSlop || moveY > touchSlop)) {
+                            isDragging = true;
+                        }
+                        if (isDragging) {
+                            float newX = event.getRawX() + dX;
+                            float newY = event.getRawY() + dY;
+                            float maxX = Math.max(dpToPx(6), rootLayout.getWidth() - view.getWidth() - dpToPx(6));
+                            float maxY = Math.max(dpToPx(6), rootLayout.getHeight() - view.getHeight() - dpToPx(6));
+                            view.setX(Math.min(Math.max(dpToPx(6), newX), maxX));
+                            view.setY(Math.min(Math.max(dpToPx(6), newY), maxY));
+                        }
+                        return true;
+
+                    case MotionEvent.ACTION_UP:
+                        if (!isDragging) {
+                            triggerHapticFeedback();
+                            showAccountSelectorDialog();
+                        } else {
+                            float parentWidth = rootLayout.getWidth();
+                            float centerX = view.getX() + view.getWidth() / 2f;
+                            float targetX = centerX < parentWidth / 2f
+                                    ? dpToPx(10)
+                                    : Math.max(dpToPx(10), parentWidth - view.getWidth() - dpToPx(10));
+                            float finalY = view.getY();
+                            view.animate().x(targetX).setDuration(180).start();
+                            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                                    .putFloat(KEY_PILL_X, targetX)
+                                    .putFloat(KEY_PILL_Y, finalY)
+                                    .apply();
+                        }
+                        return true;
+                }
+                return false;
+            }
+        });
+    }
+
+    private void setupKeyboardVisibilityListener() {
+        rootLayout.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            private final Rect visibleFrame = new Rect();
+
+            @Override
+            public void onGlobalLayout() {
+                if (accountSwitcherButton == null || rootLayout == null) return;
+                rootLayout.getWindowVisibleDisplayFrame(visibleFrame);
+                int screenHeight = rootLayout.getRootView().getHeight();
+                int keypadHeight = screenHeight - visibleFrame.bottom;
+                boolean keyboardNowVisible = keypadHeight > screenHeight * 0.15f;
+
+                if (keyboardNowVisible != isKeyboardVisible) {
+                    isKeyboardVisible = keyboardNowVisible;
+                    accountSwitcherButton.setVisibility(isKeyboardVisible ? View.GONE : View.VISIBLE);
+                }
+            }
+        });
+    }
+
+    private void updateAccountSwitcherButtonText() {
+        if (accountSwitcherButton == null) return;
+        String email = getLastAccountEmail();
+        if (email == null || email.isEmpty()) {
+            accountSwitcherButton.setText("Conta ▾");
+            return;
+        }
+        String label = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+        if (label.length() > 16) {
+            label = label.substring(0, 15) + "…";
+        }
+        accountSwitcherButton.setText(label + " ▾");
+    }
+
+    private void showAccountSelectorDialog() {
+        String activeEmail = getLastAccountEmail();
+        List<String> accounts = getSavedAccountsList();
+
+        ScrollView scrollView = new ScrollView(this);
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        int pad = dpToPx(16);
+        container.setPadding(pad, dpToPx(8), pad, dpToPx(8));
+        scrollView.addView(container);
+
+        AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Google Antigravity")
+                .setMessage(SessionMigrator.hasGoogleSessionCookies()
+                        ? "Sessão Google ativa. Selecione ou gerencie suas contas:"
+                        : "Nenhuma sessão Google ativa. Toque em Entrar / Adicionar Conta:")
+                .setView(scrollView)
+                .setNegativeButton("Fechar", null)
+                .create();
+
+        for (String acc : accounts) {
+            boolean isActive = acc.equalsIgnoreCase(activeEmail);
+            TextView item = new TextView(this);
+            item.setText((isActive ? "● " : "○ ") + acc + (isActive ? "  [ATIVA]" : ""));
+            item.setTextColor(isActive ? Color.parseColor("#60A5FA") : Color.WHITE);
+            item.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+            item.setPadding(dpToPx(12), dpToPx(12), dpToPx(12), dpToPx(12));
+
+            GradientDrawable itemBg = new GradientDrawable();
+            itemBg.setColor(Color.parseColor(isActive ? "#263B82F6" : "#161B22"));
+            itemBg.setCornerRadius(dpToPx(10));
+            item.setBackground(itemBg);
+
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            lp.bottomMargin = dpToPx(8);
+            item.setLayoutParams(lp);
+
+            item.setOnClickListener(v -> {
+                dialog.dismiss();
+                selectAndLoadAccount(acc);
+            });
+            item.setOnLongClickListener(v -> {
+                removeSavedAccount(acc);
+                dialog.dismiss();
+                Toast.makeText(this, "Conta removida da lista: " + acc, Toast.LENGTH_SHORT).show();
+                showAccountSelectorDialog();
+                return true;
+            });
+            container.addView(item);
+        }
+
+        // Botão oficial Google Account Chooser
+        container.addView(createDialogActionButton(
+                "⇄ Escolher Conta Google",
+                "#60A5FA",
+                "#1E293B",
+                v -> {
+                    dialog.dismiss();
+                    pendingSwitchTargetEmail = null;
+                    webView.loadUrl(buildAccountChooserUrl());
+                }
+        ));
+
+        // Botão + Adicionar / Login de outra conta
+        container.addView(createDialogActionButton(
+                "+ Entrar / Adicionar Conta Google",
+                "#93C5FD",
+                "#172554",
+                v -> {
+                    dialog.dismiss();
+                    showAddAccountInputDialog();
+                }
+        ));
+
+        // Botão Login no Chrome (para Passkeys / FIDO2)
+        container.addView(createDialogActionButton(
+                "Abrir no Chrome (Passkey / Fallback)",
+                "#D1FAE5",
+                "#064E3B",
+                v -> {
+                    dialog.dismiss();
+                    openInExternalBrowser(BASE_URL);
+                }
+        ));
+
+        // Ações rápidas de recuperação
+        LinearLayout actionsRow = new LinearLayout(this);
+        actionsRow.setOrientation(LinearLayout.HORIZONTAL);
+        actionsRow.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        rowLp.topMargin = dpToPx(6);
+        actionsRow.setLayoutParams(rowLp);
+
+        TextView reloadBtn = new TextView(this);
+        reloadBtn.setText("↻ Recarregar");
+        reloadBtn.setTextColor(Color.parseColor("#E5E7EB"));
+        reloadBtn.setPadding(dpToPx(10), dpToPx(10), dpToPx(10), dpToPx(10));
+        reloadBtn.setOnClickListener(v -> {
+            dialog.dismiss();
+            webView.reload();
+        });
+
+        TextView resetPillBtn = new TextView(this);
+        resetPillBtn.setText("⌖ Pílula");
+        resetPillBtn.setTextColor(Color.parseColor("#E5E7EB"));
+        resetPillBtn.setPadding(dpToPx(10), dpToPx(10), dpToPx(10), dpToPx(10));
+        resetPillBtn.setOnClickListener(v -> {
+            dialog.dismiss();
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                    .remove(KEY_PILL_X)
+                    .remove(KEY_PILL_Y)
+                    .apply();
+            float targetX = Math.max(dpToPx(10), rootLayout.getWidth() - accountSwitcherButton.getWidth() - dpToPx(12));
+            accountSwitcherButton.animate().x(targetX).y(dpToPx(58)).setDuration(180).start();
+        });
+
+        TextView cleanLoginBtn = new TextView(this);
+        cleanLoginBtn.setText("Login Limpo");
+        cleanLoginBtn.setTextColor(Color.parseColor("#FCA5A5"));
+        cleanLoginBtn.setPadding(dpToPx(10), dpToPx(10), dpToPx(10), dpToPx(10));
+        cleanLoginBtn.setOnClickListener(v -> {
+            dialog.dismiss();
+            Toast.makeText(this, "Limpando sessão para login limpo...", Toast.LENGTH_SHORT).show();
+            SessionMigrator.clearAllSessionData(this, webView, true, () -> {
+                updateAccountSwitcherButtonText();
+                webView.loadUrl(buildLoginUrl());
+            });
+        });
+
+        actionsRow.addView(reloadBtn);
+        actionsRow.addView(resetPillBtn);
+        actionsRow.addView(cleanLoginBtn);
+        container.addView(actionsRow);
+
+        dialog.show();
+    }
+
+    private TextView createDialogActionButton(String label, String textColorHex, String bgColorHex, View.OnClickListener listener) {
+        TextView btn = new TextView(this);
+        btn.setText(label);
+        btn.setTextColor(Color.parseColor(textColorHex));
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        btn.setTypeface(Typeface.DEFAULT_BOLD);
+        btn.setGravity(Gravity.CENTER);
+        btn.setPadding(dpToPx(12), dpToPx(12), dpToPx(12), dpToPx(12));
+
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor(bgColorHex));
+        bg.setCornerRadius(dpToPx(10));
+        btn.setBackground(bg);
+
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        lp.bottomMargin = dpToPx(8);
+        btn.setLayoutParams(lp);
+        btn.setOnClickListener(listener);
+        return btn;
+    }
+
+    private void showAddAccountInputDialog() {
+        EditText input = new EditText(this);
+        input.setHint("seu-email@gmail.com (opcional)");
+        input.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        input.setTextColor(Color.WHITE);
+        input.setHintTextColor(Color.GRAY);
+
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Adicionar Conta Google")
+                .setMessage("Informe o e-mail para pré-preencher ou deixe em branco para abrir o login oficial do Google:")
+                .setView(input)
+                .setPositiveButton("Continuar", (d, w) -> {
+                    String email = input.getText().toString().trim();
+                    if (email.contains("@")) {
+                        pendingSwitchTargetEmail = email;
+                        webView.loadUrl(ADD_SESSION_URL + Uri.encode(BASE_URL) + "&Email=" + Uri.encode(email));
+                    } else {
+                        pendingSwitchTargetEmail = null;
+                        webView.loadUrl(ADD_SESSION_URL + Uri.encode(BASE_URL));
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void selectAndLoadAccount(String email) {
+        if (!SessionMigrator.hasGoogleSessionCookies()) {
+            pendingSwitchTargetEmail = email;
+            webView.loadUrl(SERVICE_LOGIN_URL + Uri.encode(BASE_URL) + "&Email=" + Uri.encode(email));
+            return;
+        }
+        Log.i(TAG, "Alternando para conta: " + email);
+        pendingSwitchTargetEmail = email;
+        saveLastAccountEmail(email);
+        addSavedAccount(email);
+        updateAccountSwitcherButtonText();
+        webView.loadUrl(buildSelectorUrl(email));
+    }
+
+    private void openInExternalBrowser(String url) {
+        try {
+            Intent chromeIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            chromeIntent.setPackage("com.android.chrome");
+            startActivity(chromeIntent);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception ex) {
+                Toast.makeText(this, "Nenhum navegador externo encontrado.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    private String resolveInitialUrl() {
+        if (!SessionMigrator.hasGoogleSessionCookies()) {
+            return buildLoginUrl();
+        }
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        String lastUrl = prefs.getString(KEY_LAST_URL, "");
+        if (lastUrl != null && lastUrl.startsWith(BASE_URL)
+                && !lastUrl.contains("error") && !lastUrl.contains("instance-disconnected")) {
+            return lastUrl;
+        }
+        return buildSelectorUrl(getLastAccountEmail());
+    }
+
+    private String buildLoginUrl() {
+        return SERVICE_LOGIN_URL + Uri.encode(BASE_URL);
+    }
+
+    private String buildAccountChooserUrl() {
+        return ACCOUNT_CHOOSER_URL + Uri.encode(BASE_URL);
+    }
+
+    private String buildSelectorUrl(String email) {
+        if (email != null && !email.isEmpty()) {
+            return "https://antigravity.google.com/?authuser=" + Uri.encode(email);
+        }
+        return BASE_URL;
+    }
+
+    private String getLastAccountEmail() {
+        return getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                .getString(KEY_LAST_ACCOUNT_EMAIL, "");
+    }
+
+    private void saveLastAccountEmail(String email) {
+        if (email == null || !email.contains("@")) return;
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                .putString(KEY_LAST_ACCOUNT_EMAIL, email)
+                .apply();
+    }
+
+    private List<String> getSavedAccountsList() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        String raw = prefs.getString(KEY_ALL_ACCOUNTS, "");
+        List<String> list = new ArrayList<>();
+        if (raw != null && !raw.isEmpty()) {
+            for (String s : raw.split(";")) {
+                String trimmed = s.trim();
+                if (trimmed.contains("@") && !list.contains(trimmed)) {
+                    list.add(trimmed);
+                }
+            }
+        }
+        return list;
+    }
+
+    private void addSavedAccount(String email) {
+        if (email == null || !email.contains("@")) return;
+        List<String> list = getSavedAccountsList();
+        if (!list.contains(email)) {
+            list.add(email);
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                    .putString(KEY_ALL_ACCOUNTS, String.join(";", list))
+                    .apply();
+        }
+    }
+
+    private void removeSavedAccount(String email) {
+        List<String> list = getSavedAccountsList();
+        list.remove(email);
+        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                .putString(KEY_ALL_ACCOUNTS, String.join(";", list));
+        if (email.equalsIgnoreCase(getLastAccountEmail())) {
+            editor.putString(KEY_LAST_ACCOUNT_EMAIL, list.isEmpty() ? "" : list.get(0));
+        }
+        editor.apply();
+        updateAccountSwitcherButtonText();
+    }
+
+    private boolean isAllowedInAppHost(String host) {
+        if (host == null || host.isEmpty()) return false;
+        String lower = host.toLowerCase(Locale.US);
+        for (String domain : ALLOWED_IN_APP_DOMAINS) {
+            if (lower.equals(domain) || lower.endsWith("." + domain)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isAntigravityOrigin(String url) {
+        if (url == null) return false;
+        try {
+            Uri uri = Uri.parse(url);
+            return "https".equalsIgnoreCase(uri.getScheme())
+                    && "antigravity.google.com".equalsIgnoreCase(uri.getHost());
+        } catch (Exception e) {
+            return false;
         }
     }
 
     private void startPersistentService() {
         try {
-            KeepAliveService.setNetworkListener(this);
-            Intent intent = new Intent(this, (Class<?>) KeepAliveService.class);
-            if (Build.VERSION.SDK_INT >= 26) {
+            Intent intent = new Intent(this, KeepAliveService.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 startForegroundService(intent);
             } else {
                 startService(intent);
@@ -445,453 +763,451 @@ public class MainActivity extends Activity implements KeepAliveService.NetworkSt
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    private void configureWebView() {
-        WebSettings settings = this.webView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setDatabaseEnabled(true);
-        settings.setCacheMode(-1);
-        settings.setSupportZoom(true);
-        settings.setBuiltInZoomControls(false);
-        settings.setDisplayZoomControls(false);
-        settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
-        settings.setAllowFileAccess(true);
-        settings.setAllowContentAccess(true);
-        settings.setMediaPlaybackRequiresUserGesture(false);
-        if (Build.VERSION.SDK_INT >= 26) {
-            settings.setSafeBrowsingEnabled(true);
-        }
-        this.webView.setLayerType(2, null);
-        if (Build.VERSION.SDK_INT >= 21) {
-            settings.setMixedContentMode(0);
-            settings.setOffscreenPreRaster(true);
-        }
-        settings.setUserAgentString(settings.getUserAgentString().replace("; wv", ""));
-        CookieManager cookieManager = CookieManager.getInstance();
-        cookieManager.setAcceptCookie(true);
-        if (Build.VERSION.SDK_INT >= 21) {
-            cookieManager.setAcceptThirdPartyCookies(this.webView, true);
-        }
-        SessionMigrator.applySessionCookies(this);
-        this.webView.setBackgroundColor(-16777216);
-        this.webView.addJavascriptInterface(new AntigravityNativeBridge(), "AntigravityNative");
-        this.webView.setWebViewClient(new AntigravityWebViewClient());
-        this.webView.setWebChromeClient(new AntigravityWebChromeClient());
+    private void startStealthRadioKeepAlive() {
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isActivityVisible && webView != null && isNetworkConnected()
+                        && isAntigravityOrigin(webView.getUrl())) {
+                    webView.evaluateJavascript(
+                            "(function(){"
+                                    + "fetch('https://antigravity.google.com/generate_204',{mode:'no-cors',cache:'no-store'}).catch(function(){});"
+                                    + "})();",
+                            null
+                    );
+                }
+                handler.postDelayed(this, 30000);
+            }
+        }, 30000);
     }
 
-    private void configureTouchAndGestures() {
-        this.webView.setOnTouchListener(new View.OnTouchListener() { // from class: com.mateuscelestino.antigravitymobile.MainActivity$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnTouchListener
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                boolean lambda$configureTouchAndGestures$0;
-                lambda$configureTouchAndGestures$0 = MainActivity.this.lambda$configureTouchAndGestures$0(view, motionEvent);
-                return lambda$configureTouchAndGestures$0;
+    @Override
+    public void onNetworkAvailable() {
+        handler.post(() -> {
+            if (isInitialStartup) {
+                isInitialStartup = false;
+                return;
             }
+            if (!isActivityVisible) {
+                pendingReconnectOnResume = true;
+                return;
+            }
+            performSmartReconnect();
         });
     }
 
-    public /* synthetic */ boolean lambda$configureTouchAndGestures$0(android.view.View view, android.view.MotionEvent event) {
-        int action = event.getAction();
-        switch (action) {
-            case MotionEvent.ACTION_DOWN:
-                if (this.webView.getScrollY() == 0) {
-                    this.touchStartY = event.getY();
-                    this.isPulling = true;
-                } else {
-                    this.isPulling = false;
-                }
-                break;
-            case MotionEvent.ACTION_MOVE:
-                if (this.isPulling && this.webView.getScrollY() == 0) {
-                    float diff = event.getY() - this.touchStartY;
-                    if (diff > 0.0f) {
-                        float progress = Math.min(100.0f, (diff / this.pullThresholdPx) * 100.0f);
-                        this.progressBar.setVisibility(View.VISIBLE);
-                        this.progressBar.setProgress((int) progress);
-                        if (diff >= this.pullThresholdPx) {
-                            triggerHapticFeedback();
-                        }
-                    }
-                }
-                break;
-            case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL:
-                if (this.isPulling) {
-                    float diff = event.getY() - this.touchStartY;
-                    if (diff >= this.pullThresholdPx && this.webView.getScrollY() == 0) {
-                        Log.i(TAG, "Pull-to-refresh disparado pelo usuário.");
-                        triggerHapticFeedback();
-                        performSmartReconnect(true);
-                    } else {
-                        this.progressBar.setVisibility(View.GONE);
-                    }
-                    this.isPulling = false;
-                }
-                break;
-        }
-        return false;
+    @Override
+    public void onNetworkLost() {
+        Log.w(TAG, "Notificação de rede perdida recebida.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void triggerHapticFeedback() {
-        Vibrator vibrator;
+    private void performSmartReconnect() {
+        long now = System.currentTimeMillis();
+        if (isReconnecting || (now - lastReconnectTime < 15000)) return;
+        if (!isNetworkConnected()) return;
+        if (webView == null || !isAntigravityOrigin(webView.getUrl())) return;
+
+        isReconnecting = true;
+        lastReconnectTime = now;
+        Log.i(TAG, "Executando reconexão resiliente...");
+        webView.evaluateJavascript(
+                "(function(){"
+                        + "var t=(document.body?document.body.innerText:'');"
+                        + "if(t.includes('Instance disconnected')||t.includes('no longer connected')||t.includes('Upstream proxy error')){"
+                        + "  location.reload();"
+                        + "}"
+                        + "})();",
+                null
+        );
+        handler.postDelayed(() -> isReconnecting = false, 5000);
+    }
+
+    private boolean isNetworkConnected() {
         try {
-            if (Build.VERSION.SDK_INT >= 26 && (vibrator = this.vibrator) != null) {
-                vibrator.vibrate(VibrationEffect.createOneShot(20L, -1));
-            } else {
-                WebView webView = this.webView;
-                if (webView != null) {
-                    webView.performHapticFeedback(4);
-                }
-            }
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return false;
+            Network active = cm.getActiveNetwork();
+            if (active == null) return false;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(active);
+            return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
         } catch (Exception e) {
+            return false;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class AntigravityWebViewClient extends WebViewClient {
-        private AntigravityWebViewClient() {
-        }
+    private void injectWatchdogScript(String url) {
+        if (webView == null || !isAntigravityOrigin(url)) return;
+        String js = "(function() {"
+                + "if (window.__antigravitySentinelInjected) return;"
+                + "window.__antigravitySentinelInjected = true;"
+                + "console.log('[Sentinel Pro v3.1] Ativo exclusivamente em antigravity.google.com');"
 
-        @Override // android.webkit.WebViewClient
-        public void onPageStarted(WebView webView, String str, Bitmap bitmap) {
-            super.onPageStarted(webView, str, bitmap);
-            MainActivity.this.progressBar.setVisibility(0);
-            extractAccountFromUrl(str);
-        }
+                // 1. Retry apenas em GET idempotente fora de rotas de autenticação
+                + "if (window.fetch) {"
+                + "  const origFetch = window.fetch.bind(window);"
+                + "  window.fetch = async function(input, init) {"
+                + "    const reqUrl = (typeof input === 'string') ? input : (input && input.url ? input.url : '');"
+                + "    const reqMethod = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();"
+                + "    const isAuthPath = /accounts\\.google|oauth|login|logout|signin|token/i.test(reqUrl);"
+                + "    const isTarget = reqUrl.includes('antigravity.google.com') && !reqUrl.includes('generate_204');"
+                + "    const canRetry = isTarget && !isAuthPath && reqMethod === 'GET' && !(input instanceof Request);"
+                + "    if (!canRetry) return origFetch(input, init);"
+                + "    let lastErr;"
+                + "    const delays = [0, 800, 2000];"
+                + "    for (let i = 0; i < delays.length; i++) {"
+                + "      if (delays[i] > 0) await new Promise(r => setTimeout(r, delays[i]));"
+                + "      try {"
+                + "        const res = await origFetch(input, init);"
+                + "        if (res.status >= 502 && res.status <= 504 && i < delays.length - 1) continue;"
+                + "        return res;"
+                + "      } catch (err) {"
+                + "        lastErr = err;"
+                + "        if (i === delays.length - 1) throw err;"
+                + "      }"
+                + "    }"
+                + "    throw lastErr;"
+                + "  };"
+                + "}"
 
-        @Override // android.webkit.WebViewClient
-        public void onPageFinished(WebView webView, String str) {
-            super.onPageFinished(webView, str);
-            MainActivity.this.progressBar.setVisibility(8);
-            extractAccountFromUrl(str);
-            if (str != null && str.startsWith("https://antigravity.google.com") && !str.contains("error")) {
-                MainActivity.this.getSharedPreferences(MainActivity.PREFS_NAME, 0).edit().putString(MainActivity.KEY_LAST_URL, str).apply();
-            }
-            CookieManager.getInstance().flush();
-            MainActivity.this.injectWatchdogScript();
-        }
+                // 2. Auto-draft para não perder prompts
+                + "const DRAFT_KEY = '__ag_mobile_draft';"
+                + "document.addEventListener('input', function(e) {"
+                + "  const el = e.target;"
+                + "  if (!el) return;"
+                + "  const isInput = el.tagName === 'TEXTAREA' || el.isContentEditable;"
+                + "  if (!isInput) return;"
+                + "  const val = el.tagName === 'TEXTAREA' ? el.value : (el.innerText || '');"
+                + "  if (val && val.trim().length > 0) localStorage.setItem(DRAFT_KEY, val);"
+                + "  else localStorage.removeItem(DRAFT_KEY);"
+                + "}, true);"
 
-        private void extractAccountFromUrl(String str) {
-            if (str == null) {
-                return;
-            }
+                + "setTimeout(function() {"
+                + "  try {"
+                + "    const saved = localStorage.getItem(DRAFT_KEY);"
+                + "    if (!saved) return;"
+                + "    const box = document.querySelector('textarea, [contenteditable=\"true\"]');"
+                + "    if (box) {"
+                + "      const cur = box.tagName === 'TEXTAREA' ? box.value : (box.innerText || '');"
+                + "      if (!cur.trim()) {"
+                + "        if (box.tagName === 'TEXTAREA') { box.value = saved; box.dispatchEvent(new Event('input', {bubbles:true})); }"
+                + "        else { box.innerText = saved; box.dispatchEvent(new Event('input', {bubbles:true})); }"
+                + "      }"
+                + "    }"
+                + "  } catch(e) {}"
+                + "}, 2500);"
+
+                // 3. Watchdog calibrado apenas para estados de instância do Antigravity
+                + "setInterval(function() {"
+                + "  if (document.hidden || location.hostname !== 'antigravity.google.com') return;"
+                + "  try {"
+                + "    const accountElem = document.querySelector('[aria-label*=\"Conta Google\"] , [aria-label*=\"Google Account\"]');"
+                + "    if (accountElem) {"
+                + "      const label = accountElem.getAttribute('aria-label') || '';"
+                + "      const match = label.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})/);"
+                + "      if (match && match[1] && window.AntigravityNative) {"
+                + "        window.AntigravityNative.onAccountDetected(match[1]);"
+                + "      }"
+                + "    }"
+                + "  } catch(e) {}"
+
+                + "  const text = document.body ? document.body.innerText : '';"
+                + "  if (text.includes('Instance disconnected') || text.includes('This instance is no longer connected') || text.includes('Instância desconectada')) {"
+                + "    let clicked = false;"
+                + "    const btns = document.querySelectorAll('button, [role=\"button\"], a');"
+                + "    for (let i = 0; i < btns.length; i++) {"
+                + "      const bt = (btns[i].innerText || btns[i].getAttribute('aria-label') || '').toLowerCase();"
+                + "      if (bt.includes('instance selector') || bt.includes('seletor de inst') || bt.includes('pick another') || bt.includes('escolher outra')) {"
+                + "        btns[i].click(); clicked = true; break;"
+                + "      }"
+                + "    }"
+                + "    if (window.AntigravityNative) window.AntigravityNative.onInstanceDisconnected(clicked);"
+                + "    return;"
+                + "  }"
+
+                + "  if (text.includes('Connecting to instance') || text.includes('Conectando à instância')) {"
+                + "    window.__connectingHangCount = (window.__connectingHangCount || 0) + 1;"
+                + "    if (window.__connectingHangCount >= 50) {"
+                + "      window.__connectingHangCount = 0;"
+                + "      if (window.AntigravityNative) window.AntigravityNative.onConnectingHangDetected();"
+                + "    }"
+                + "  } else {"
+                + "    window.__connectingHangCount = 0;"
+                + "  }"
+                + "}, 2000);"
+                + "})();";
+
+        webView.evaluateJavascript(js, null);
+    }
+
+    private void closePopupDialog() {
+        if (popupWebView != null) {
             try {
-                String queryParameter = Uri.parse(str).getQueryParameter("authuser");
-                if (queryParameter != null && queryParameter.contains("@")) {
-                    MainActivity.this.saveLastAccountEmail(queryParameter);
+                popupWebView.stopLoading();
+                popupWebView.destroy();
+            } catch (Exception ignored) {}
+            popupWebView = null;
+        }
+        if (popupDialog != null) {
+            try {
+                if (popupDialog.isShowing()) {
+                    popupDialog.dismiss();
                 }
-            } catch (Exception e) {
-            }
-        }
-
-        @Override // android.webkit.WebViewClient
-        public void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
-            super.onReceivedError(webView, webResourceRequest, webResourceError);
-            if (webResourceRequest.isForMainFrame()) {
-                Log.w(MainActivity.TAG, "Erro de rede no frame principal: " + String.valueOf(webResourceError.getDescription()));
-            }
-        }
-
-        @Override // android.webkit.WebViewClient
-        public boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest webResourceRequest) {
-            Uri url = webResourceRequest.getUrl();
-            String host = url.getHost();
-            if (host != null && (host.endsWith("google.com") || host.endsWith("googleusercontent.com") || host.endsWith("googleapis.com"))) {
-                return false;
-            }
-            try {
-                MainActivity.this.startActivity(new Intent("android.intent.action.VIEW", url));
-                return true;
-            } catch (Exception e) {
-                return false;
-            }
+            } catch (Exception ignored) {}
+            popupDialog = null;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class AntigravityWebChromeClient extends WebChromeClient {
-        private AntigravityWebChromeClient() {
-        }
-
-        @Override // android.webkit.WebChromeClient
-        public void onProgressChanged(WebView webView, int i) {
-            if (i < 100) {
-                MainActivity.this.progressBar.setProgress(i);
-            } else {
-                MainActivity.this.progressBar.setVisibility(8);
+    private void triggerHapticFeedback() {
+        try {
+            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            if (v != null && v.hasVibrator()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    v.vibrate(VibrationEffect.createOneShot(18, VibrationEffect.DEFAULT_AMPLITUDE));
+                } else {
+                    v.vibrate(18);
+                }
             }
-        }
-
-        @Override // android.webkit.WebChromeClient
-        public boolean onShowFileChooser(WebView webView, ValueCallback<Uri[]> valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
-            if (MainActivity.this.filePathCallback != null) {
-                MainActivity.this.filePathCallback.onReceiveValue(null);
-            }
-            MainActivity.this.filePathCallback = valueCallback;
-            try {
-                MainActivity.this.startActivityForResult(fileChooserParams.createIntent(), MainActivity.FILE_CHOOSER_REQUEST_CODE);
-                return true;
-            } catch (Exception e) {
-                MainActivity.this.filePathCallback = null;
-                return false;
-            }
-        }
+        } catch (Exception ignored) {}
     }
 
-    @Override // android.app.Activity
-    protected void onActivityResult(int i, int i2, Intent intent) {
-        Uri[] uriArr = null;
-        if (i == FILE_CHOOSER_REQUEST_CODE) {
-            if (this.filePathCallback != null) {
-                if (i2 == -1 && intent != null) {
-                    if (intent.getData() != null) {
-                        uriArr = new Uri[]{intent.getData()};
-                    } else if (intent.getClipData() != null) {
-                        int itemCount = intent.getClipData().getItemCount();
-                        Uri[] uriArr2 = new Uri[itemCount];
-                        for (int i3 = 0; i3 < itemCount; i3++) {
-                            uriArr2[i3] = intent.getClipData().getItemAt(i3).getUri();
-                        }
-                        uriArr = uriArr2;
+    private int dpToPx(int dp) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics()));
+    }
+
+    private class AntigravityNativeBridge {
+        @JavascriptInterface
+        public void onAccountDetected(String email) {
+            if (email == null || !email.contains("@")) return;
+            handler.post(() -> {
+                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                if (pendingSwitchTargetEmail != null) {
+                    String target = pendingSwitchTargetEmail;
+                    pendingSwitchTargetEmail = null;
+                    if (!email.equalsIgnoreCase(target)) {
+                        Toast.makeText(MainActivity.this,
+                                "Use '+ Entrar / Adicionar Conta Google' na pílula para logar em " + target,
+                                Toast.LENGTH_LONG).show();
                     }
-                    this.filePathCallback.onReceiveValue(uriArr);
-                    this.filePathCallback = null;
-                    return;
                 }
-                uriArr = null;
-                this.filePathCallback.onReceiveValue(uriArr);
-                this.filePathCallback = null;
-                return;
-            }
-            return;
-        }
-        super.onActivityResult(i, i2, intent);
-    }
-
-    /* loaded from: classes.dex */
-    public class AntigravityNativeBridge {
-        public AntigravityNativeBridge() {
+                if (!email.equalsIgnoreCase(getLastAccountEmail())) {
+                    saveLastAccountEmail(email);
+                    addSavedAccount(email);
+                    updateAccountSwitcherButtonText();
+                }
+            });
         }
 
         @JavascriptInterface
-        public void onInstanceDisconnected(boolean z) {
-            Log.w(MainActivity.TAG, "[Bridge] Notificação 'Instance disconnected' recebida. Botão auto-clicado: " + z);
-            MainActivity.this.triggerHapticFeedback();
-            MainActivity mainActivity = MainActivity.this;
-            final String buildSelectorUrl = mainActivity.buildSelectorUrl(mainActivity.getLastAccountEmail());
-            MainActivity.this.getSharedPreferences(MainActivity.PREFS_NAME, 0).edit().putString(MainActivity.KEY_LAST_URL, buildSelectorUrl).apply();
-            MainActivity.this.handler.postDelayed(new Runnable() { // from class: com.mateuscelestino.antigravitymobile.MainActivity$AntigravityNativeBridge$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
-                public final void run() {
-                    MainActivity.AntigravityNativeBridge.this.lambda$onInstanceDisconnected$0(buildSelectorUrl);
+        public void onSocketClosed(int code) {
+            handler.post(() -> {
+                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                Log.w(TAG, "[Bridge] WebSocket fechado (code=" + code + ").");
+                if (pendingSocketReconnectRunnable != null) {
+                    handler.removeCallbacks(pendingSocketReconnectRunnable);
                 }
-            }, 1500L);
-        }
-
-        /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onInstanceDisconnected$0(String str) {
-            String url = MainActivity.this.webView.getUrl();
-            if (url != null) {
-                if (url.contains("instance-disconnected") || url.contains("/instance/")) {
-                    Log.i(MainActivity.TAG, "Forçando navegação para o Seletor de Instâncias...");
-                    MainActivity.this.webView.loadUrl(str);
-                }
-            }
+                pendingSocketReconnectRunnable = () -> performSmartReconnect();
+                handler.postDelayed(pendingSocketReconnectRunnable, 6000);
+            });
         }
 
         @JavascriptInterface
-        public void onAccountDetected(String str) {
-            if (str != null && !str.trim().isEmpty()) {
-                MainActivity.this.saveLastAccountEmail(str);
-            }
-        }
-
-        @JavascriptInterface
-        public void openAccountSelector() {
-            MainActivity.this.handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    MainActivity.this.showAccountSelectorDialog(false);
+        public void onInstanceDisconnected(boolean clicked) {
+            handler.post(() -> {
+                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                Log.w(TAG, "[Bridge] Instance disconnected detectado. Auto-clicado: " + clicked);
+                if (!clicked) {
+                    webView.loadUrl(buildSelectorUrl(getLastAccountEmail()));
                 }
             });
         }
 
         @JavascriptInterface
         public void onConnectingHangDetected() {
-            Log.w(MainActivity.TAG, "[Bridge] Travamento no handshake 'Connecting to instance' detectado.");
-            MainActivity.this.handler.post(new Runnable() { // from class: com.mateuscelestino.antigravitymobile.MainActivity$AntigravityNativeBridge$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
-                public final void run() {
-                    MainActivity.AntigravityNativeBridge.this.lambda$onConnectingHangDetected$1();
-                }
+            handler.post(() -> {
+                if (!isAntigravityOrigin(webView != null ? webView.getUrl() : null)) return;
+                Log.w(TAG, "[Bridge] Handshake travado por 100s. Voltando ao seletor.");
+                webView.loadUrl(buildSelectorUrl(getLastAccountEmail()));
             });
         }
+    }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onConnectingHangDetected$1() {
-            MainActivity.this.performSmartReconnect(true);
-        }
-
-        @JavascriptInterface
-        public void onSocketClosed(int i) {
-            Log.w(MainActivity.TAG, "[Bridge] WebSocket fechado: " + i);
-            if (i == 1006 || i == 1001 || i == 1005) {
-                MainActivity.this.handler.postDelayed(new Runnable() { // from class: com.mateuscelestino.antigravitymobile.MainActivity$AntigravityNativeBridge$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        MainActivity.AntigravityNativeBridge.this.lambda$onSocketClosed$2();
-                    }
-                }, 800L);
+    private class AntigravityWebViewClient extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            Uri uri = request.getUrl();
+            String url = uri.toString();
+            String scheme = uri.getScheme();
+            if (url.startsWith("about:blank") || url.startsWith("data:")) return false;
+            if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                return true;
             }
-        }
-
-        /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onSocketClosed$2() {
-            MainActivity.this.performSmartReconnect(false);
-        }
-
-        @JavascriptInterface
-        public void log(String str) {
-            Log.d(MainActivity.TAG, "[JS] " + str);
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void injectWatchdogScript() {
-        this.webView.evaluateJavascript("(function() {\n  if (window.__antigravitySentinelInjected) return;\n  window.__antigravitySentinelInjected = true;\n  console.log('[Sentinel Pro v3.0] Ativado com auto-cura de instâncias, conta persistente e keep-alive.');\n  \n  // 1. Interceptor de WebSocket nativo\n  if (window.WebSocket) {\n    const OriginalWS = window.WebSocket;\n    window.WebSocket = function(...args) {\n      const ws = new OriginalWS(...args);\n      ws.addEventListener('close', function(e) {\n        if (window.AntigravityNative) window.AntigravityNative.onSocketClosed(e.code);\n      });\n      return ws;\n    };\n    window.WebSocket.prototype = OriginalWS.prototype;\n  }\n  \n  // 2. Loop de verificação periódica de integridade e auto-recuperação\n  setInterval(function() {\n    if (document.hidden) return;\n    // A. Detecção ativa de conta logada no DOM do Google\n    try {\n      const accountElem = document.querySelector('[aria-label*=\"@\"], [data-email*=\"@\"], img[alt*=\"@\"]');\n      if (accountElem) {\n        const label = accountElem.getAttribute('aria-label') || accountElem.getAttribute('data-email') || accountElem.getAttribute('alt') || '';\n        const match = label.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})/);\n        if (match && match[1] && window.AntigravityNative) {\n          window.AntigravityNative.onAccountDetected(match[1]);\n        }\n      }\n    } catch(e) {}\n    \n    // B. Tratamento cirúrgico de 'Instance disconnected' / 'This instance is no longer connected'\n    const text = document.body ? document.body.innerText : '';\n    const isDisconnected = text.includes('Instance disconnected') || \n                           text.includes('This instance is no longer connected') || \n                           text.includes('Pick another one to continue') ||\n                           text.includes('Instância desconectada');\n    \n    if (isDisconnected) {\n      console.log('[Sentinel] Tela de Instância Desconectada detectada. Localizando seletor...');\n      let buttonClicked = false;\n      const buttons = document.querySelectorAll('button, [role=\"button\"], a');\n      for (let i = 0; i < buttons.length; i++) {\n        const bText = (buttons[i].innerText || buttons[i].getAttribute('aria-label') || '').toLowerCase();\n        if (bText.includes('instance selector') || bText.includes('seletor de inst') || bText.includes('pick another') || bText.includes('escolher outra')) {\n          console.log('[Sentinel] Auto-clicando em Go to Instance Selector...');\n          buttons[i].click();\n          buttonClicked = true;\n          break;\n        }\n      }\n      if (window.AntigravityNative) {\n        window.AntigravityNative.onInstanceDisconnected(buttonClicked);\n      }\n      return;\n    }\n    \n    // C. Auto-clique em botões tradicionais de Reconectar / Retry\n    const buttons = document.querySelectorAll('button, [role=\"button\"]');\n    for (let i = 0; i < buttons.length; i++) {\n      const label = (buttons[i].innerText || buttons[i].getAttribute('aria-label') || '').toLowerCase();\n      if (label.includes('reconnect') || label.includes('retry') || label.includes('reconectar') || label.includes('tentar novamente')) {\n        console.log('[Sentinel] Auto-clicando no botão de reconexão...');\n        buttons[i].click();\n        return;\n      }\n    }\n    \n    // D. Prevenção de travamento no handshake 'Connecting to instance...'\n    if (text.includes('Connecting to instance') || text.includes('Conectando à instância')) {\n      window.__connectingHangCount = (window.__connectingHangCount || 0) + 1;\n      if (window.__connectingHangCount >= 25) {\n        console.log('[Sentinel] Travamento em Connecting to instance detectado. Forçando renegociação...');\n        window.__connectingHangCount = 0;\n        if (window.AntigravityNative) {\n          window.AntigravityNative.onConnectingHangDetected();\n        }\n      }\n    } else {\n      window.__connectingHangCount = 0;\n    }\n  }, 1800);\n})();", null);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void performSmartReconnect(boolean z) {
-        if (!this.isActivityVisible) {
-            Log.i(TAG, "App em segundo plano. Postergando reconexão para o retorno ao primeiro plano.");
-            this.pendingReconnectOnResume = true;
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        if (currentTimeMillis - this.lastReconnectTime < (z ? 2500L : 5000L)) {
-            return;
-        }
-        this.lastReconnectTime = currentTimeMillis;
-        if (isNetworkConnected()) {
-            Log.i(TAG, "Rede ativa e app visível. Executando reconexão resiliente...");
-            this.webView.reload();
-            return;
-        }
-        Log.w(TAG, "Sem conectividade física. Aguardando recuperação do sistema.");
-    }
-
-    private void startStealthRadioKeepAlive() {
-        this.handler.postDelayed(new Runnable() { // from class: com.mateuscelestino.antigravitymobile.MainActivity.1
-            @Override // java.lang.Runnable
-            public void run() {
-                if (MainActivity.this.isActivityVisible && MainActivity.this.webView != null && MainActivity.this.isNetworkConnected()) {
-                    MainActivity.this.webView.evaluateJavascript("(function() {\n  fetch('https://antigravity.google.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).catch(function(){});\n  fetch('https://jetski-webchannel.googleapis.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).catch(function(){});\n})();", null);
-                }
-                MainActivity.this.handler.postDelayed(this, 15000L);
-            }
-        }, 8000L);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public boolean isNetworkConnected() {
-        NetworkInfo activeNetworkInfo;
-        try {
-            ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService("connectivity");
-            if (connectivityManager == null || (activeNetworkInfo = connectivityManager.getActiveNetworkInfo()) == null) {
+            String host = uri.getHost();
+            if (isAllowedInAppHost(host)) {
                 return false;
             }
-            return activeNetworkInfo.isConnected();
-        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, uri));
+            } catch (Exception ignored) {}
+            return true;
         }
-        return false;
-    }
 
-    private void startWatchdogLoop() {
-        this.handler.postDelayed(new Runnable() { // from class: com.mateuscelestino.antigravitymobile.MainActivity.2
-            @Override // java.lang.Runnable
-            public void run() {
-                if (MainActivity.this.isActivityVisible && MainActivity.this.webView != null) {
-                    MainActivity.this.injectWatchdogScript();
-                }
-                MainActivity.this.handler.postDelayed(this, 10000L);
+        @Override
+        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+            super.onPageStarted(view, url, favicon);
+            if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            if (progressBar != null) progressBar.setVisibility(View.GONE);
+            if (isAntigravityOrigin(url) && !url.contains("error") && !url.contains("instance-disconnected")) {
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                        .putString(KEY_LAST_URL, url)
+                        .apply();
             }
-        }, 10000L);
+            CookieManager.getInstance().flush();
+            injectWatchdogScript(url);
+        }
+
+        @Override
+        public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+            Log.e(TAG, "Erro SSL bloqueado: " + error.toString());
+            handler.cancel();
+        }
+
+        @Override
+        public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+            super.onReceivedError(view, request, error);
+            if (request.isForMainFrame()) {
+                Log.e(TAG, "Erro de rede no frame principal: " + error.getErrorCode() + " - " + error.getDescription());
+            }
+        }
     }
 
-    @Override // com.mateuscelestino.antigravitymobile.KeepAliveService.NetworkStateListener
-    public void onNetworkAvailable() {
-        Log.i(TAG, "Notificação de rede disponível recebida do KeepAliveService.");
-        if (this.isInitialStartup) {
-            this.isInitialStartup = false;
-        } else {
-            this.handler.post(new Runnable() { // from class: com.mateuscelestino.antigravitymobile.MainActivity$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
-                public final void run() {
-                    MainActivity.this.lambda$onNetworkAvailable$1();
+    private class AntigravityWebChromeClient extends WebChromeClient {
+        @Override
+        public void onProgressChanged(WebView view, int newProgress) {
+            if (progressBar != null) {
+                if (newProgress < 100) {
+                    progressBar.setVisibility(View.VISIBLE);
+                    progressBar.setProgress(newProgress);
+                } else {
+                    progressBar.setVisibility(View.GONE);
+                }
+            }
+        }
+
+        @Override
+        public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
+            Log.d("AntigravityWebConsole",
+                    consoleMessage.messageLevel() + ": " + consoleMessage.message()
+                            + " (" + consoleMessage.sourceId() + ":" + consoleMessage.lineNumber() + ")");
+            return true;
+        }
+
+        @Override
+        public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+            closePopupDialog();
+            popupWebView = new WebView(MainActivity.this);
+            applyHardenedWebSettings(popupWebView);
+            popupWebView.setBackgroundColor(Color.parseColor("#0D1117"));
+
+            popupWebView.setWebViewClient(new WebViewClient() {
+                @Override
+                public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                    Uri uri = req.getUrl();
+                    if (isAllowedInAppHost(uri.getHost())) {
+                        return false;
+                    }
+                    openInExternalBrowser(uri.toString());
+                    return true;
+                }
+
+                @Override
+                public void onPageFinished(WebView v, String url) {
+                    CookieManager.getInstance().flush();
+                }
+
+                @Override
+                public void onReceivedSslError(WebView v, SslErrorHandler h, SslError e) {
+                    h.cancel();
                 }
             });
-        }
-    }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onNetworkAvailable$1() {
-        String url = this.webView.getUrl();
-        if (url == null || url.isEmpty() || url.startsWith("data:") || url.startsWith("about:blank")) {
-            this.webView.loadUrl(buildSelectorUrl(getLastAccountEmail()));
-        } else {
-            performSmartReconnect(true);
-        }
-    }
+            popupWebView.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public void onCloseWindow(WebView window) {
+                    closePopupDialog();
+                    CookieManager.getInstance().flush();
+                    if (webView != null) {
+                        webView.reload();
+                    }
+                }
+            });
 
-    @Override // com.mateuscelestino.antigravitymobile.KeepAliveService.NetworkStateListener
-    public void onNetworkLost() {
-        Log.w(TAG, "Notificação de rede perdida recebida.");
-    }
+            popupDialog = new Dialog(MainActivity.this, android.R.style.Theme_Material_NoActionBar);
+            popupDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            FrameLayout wrapper = new FrameLayout(MainActivity.this);
+            wrapper.addView(popupWebView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+            ));
 
-    @Override // android.app.Activity
-    public void onBackPressed() {
-        if (this.webView.canGoBack()) {
-            this.webView.goBack();
-        } else {
-            moveTaskToBack(true);
-        }
-    }
+            TextView closeBtn = new TextView(MainActivity.this);
+            closeBtn.setText("✕ Fechar");
+            closeBtn.setTextColor(Color.WHITE);
+            closeBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            GradientDrawable closeBg = new GradientDrawable();
+            closeBg.setColor(Color.parseColor("#CC1F2937"));
+            closeBg.setCornerRadius(dpToPx(16));
+            closeBtn.setBackground(closeBg);
+            closeBtn.setPadding(dpToPx(12), dpToPx(6), dpToPx(12), dpToPx(6));
+            FrameLayout.LayoutParams closeLp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.TOP | Gravity.END
+            );
+            closeLp.topMargin = dpToPx(16);
+            closeLp.rightMargin = dpToPx(16);
+            closeBtn.setOnClickListener(v -> closePopupDialog());
+            wrapper.addView(closeBtn, closeLp);
 
-    @Override // android.app.Activity
-    protected void onResume() {
-        super.onResume();
-        this.isActivityVisible = true;
-        WebView webView = this.webView;
-        if (webView != null) {
-            webView.onResume();
-            CookieManager.getInstance().flush();
-        }
-        if (this.pendingReconnectOnResume) {
-            this.pendingReconnectOnResume = false;
-            Log.i(TAG, "Executando reconexão pendente ao retornar para o primeiro plano.");
-            performSmartReconnect(true);
-        }
-    }
+            popupDialog.setContentView(wrapper);
+            popupDialog.setOnDismissListener(d -> {
+                if (popupWebView != null) {
+                    try { popupWebView.destroy(); } catch (Exception ignored) {}
+                    popupWebView = null;
+                }
+            });
+            popupDialog.show();
 
-    @Override // android.app.Activity
-    protected void onPause() {
-        super.onPause();
-        this.isActivityVisible = false;
-        if (this.webView != null) {
-            this.webView.onPause();
-            CookieManager.getInstance().flush();
+            WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+            transport.setWebView(popupWebView);
+            resultMsg.sendToTarget();
+            return true;
         }
-    }
 
-    @Override // android.app.Activity
-    protected void onDestroy() {
-        super.onDestroy();
-        KeepAliveService.setNetworkListener(null);
+        @Override
+        public void onCloseWindow(WebView window) {
+            closePopupDialog();
+        }
+
+        @Override
+        public boolean onShowFileChooser(WebView webView, ValueCallback<Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
+            if (MainActivity.this.filePathCallback != null) {
+                MainActivity.this.filePathCallback.onReceiveValue(null);
+            }
+            MainActivity.this.filePathCallback = filePathCallback;
+            try {
+                Intent intent = fileChooserParams.createIntent();
+                startActivityForResult(intent, FILE_CHOOSER_REQUEST_CODE);
+                return true;
+            } catch (Exception e) {
+                MainActivity.this.filePathCallback = null;
+                return false;
+            }
+        }
     }
 }

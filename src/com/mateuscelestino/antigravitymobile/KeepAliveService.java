@@ -5,9 +5,12 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ServiceInfo;
 import android.net.ConnectivityManager;
 import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -15,154 +18,168 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import android.util.Log;
 
-/* loaded from: classes.dex */
 public class KeepAliveService extends Service {
-    private static final String CHANNEL_ID = "antigravity_link_channel";
-    private static final int NOTIFICATION_ID = 20261025;
     private static final String TAG = "AntigravityKeepAlive";
-    private static NetworkStateListener networkListener;
-    private ConnectivityManager connectivityManager;
-    private ConnectivityManager.NetworkCallback networkCallback;
+    private static final String CHANNEL_ID = "antigravity_link_channel";
+    private static final int NOTIFICATION_ID = 1001;
+    private static final long WAKELOCK_TIMEOUT_MS = 6L * 60L * 60L * 1000L; // 6h safety ceiling
+
+    private static volatile NetworkStateListener networkListener;
+
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
+    private ConnectivityManager connectivityManager;
+    private ConnectivityManager.NetworkCallback networkCallback;
 
-    /* loaded from: classes.dex */
     public interface NetworkStateListener {
         void onNetworkAvailable();
-
         void onNetworkLost();
     }
 
-    public static void setNetworkListener(NetworkStateListener networkStateListener) {
-        networkListener = networkStateListener;
+    public static void setNetworkListener(NetworkStateListener listener) {
+        networkListener = listener;
     }
 
-    @Override // android.app.Service
+    @Override
     public void onCreate() {
         super.onCreate();
         createNotificationChannel();
         acquireLocks();
         registerNetworkMonitoring();
-        Log.i(TAG, "KeepAliveService criado com sucesso.");
+        Log.i(TAG, "KeepAliveService v3.1.0-pro criado.");
     }
 
-    @Override // android.app.Service
-    public int onStartCommand(Intent intent, int i, int i2) {
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        Notification notification = buildNotification();
         try {
-            startForeground(NOTIFICATION_ID, buildNotification());
-            return 2;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            } else {
+                startForeground(NOTIFICATION_ID, notification);
+            }
         } catch (Exception e) {
             Log.e(TAG, "Erro ao iniciar startForeground: " + e.getMessage());
-            return 2;
+            stopSelf();
+            return START_NOT_STICKY;
         }
+        return START_STICKY;
     }
 
-    private void acquireLocks() {
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
         try {
-            PowerManager powerManager = (PowerManager) getSystemService("power");
-            if (powerManager != null) {
-                PowerManager.WakeLock newWakeLock = powerManager.newWakeLock(1, "AntigravityMobile::PersistentWakeLock");
-                this.wakeLock = newWakeLock;
-                newWakeLock.setReferenceCounted(false);
-                this.wakeLock.acquire();
+            if (connectivityManager != null && networkCallback != null) {
+                connectivityManager.unregisterNetworkCallback(networkCallback);
             }
-            WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService("wifi");
-            if (wifiManager != null) {
-                WifiManager.WifiLock createWifiLock = wifiManager.createWifiLock(3, "AntigravityMobile::PersistentWifiLock");
-                this.wifiLock = createWifiLock;
-                createWifiLock.setReferenceCounted(false);
-                this.wifiLock.acquire();
-            }
-            Log.i(TAG, "WakeLock e WifiLock de alta performance adquiridos.");
-        } catch (Exception e) {
-            Log.e(TAG, "Falha ao adquirir locks de hardware: " + e.getMessage());
-        }
+        } catch (Exception ignored) {}
+        try {
+            if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        } catch (Exception ignored) {}
+        try {
+            if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
+        } catch (Exception ignored) {}
+        Log.i(TAG, "KeepAliveService destruído.");
     }
 
-    private void registerNetworkMonitoring() {
-        try {
-            ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService("connectivity");
-            this.connectivityManager = connectivityManager;
-            if (connectivityManager != null) {
-                NetworkRequest build = new NetworkRequest.Builder().addCapability(12).build();
-                ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() { // from class: com.mateuscelestino.antigravitymobile.KeepAliveService.1
-                    @Override // android.net.ConnectivityManager.NetworkCallback
-                    public void onAvailable(Network network) {
-                        Log.i(KeepAliveService.TAG, "Rede ativa detectada pelo Sentinel.");
-                        if (KeepAliveService.networkListener != null) {
-                            KeepAliveService.networkListener.onNetworkAvailable();
-                        }
-                    }
-
-                    @Override // android.net.ConnectivityManager.NetworkCallback
-                    public void onLost(Network network) {
-                        Log.w(KeepAliveService.TAG, "Conexão de rede perdida.");
-                        if (KeepAliveService.networkListener != null) {
-                            KeepAliveService.networkListener.onNetworkLost();
-                        }
-                    }
-                };
-                this.networkCallback = networkCallback;
-                this.connectivityManager.registerNetworkCallback(build, networkCallback);
-            }
-        } catch (Exception e) {
-            Log.e(TAG, "Erro ao registrar NetworkCallback: " + e.getMessage());
-        }
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
     }
 
     private void createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel notificationChannel = new NotificationChannel(CHANNEL_ID, "Antigravity Connection Sentinel", 1);
-            notificationChannel.setDescription("Mantém a sincronização de baixa latência ativa com o desktop");
-            notificationChannel.setShowBadge(false);
-            notificationChannel.enableVibration(false);
-            notificationChannel.enableLights(false);
-            notificationChannel.setSound(null, null);
-            NotificationManager notificationManager = (NotificationManager) getSystemService(NotificationManager.class);
-            if (notificationManager != null) {
-                notificationManager.createNotificationChannel(notificationChannel);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    "Antigravity Connection Sentinel",
+                    NotificationManager.IMPORTANCE_LOW
+            );
+            channel.setDescription("Mantém a conexão ativa com o Google Antigravity");
+            channel.setShowBadge(false);
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.createNotificationChannel(channel);
             }
         }
     }
 
     private Notification buildNotification() {
-        Notification.Builder builder;
-        Intent intent = new Intent(this, (Class<?>) MainActivity.class);
-        intent.setFlags(603979776);
-        PendingIntent activity = PendingIntent.getActivity(this, 0, intent, Build.VERSION.SDK_INT >= 23 ? 67108864 : 0);
-        if (Build.VERSION.SDK_INT >= 26) {
-            builder = new Notification.Builder(this, CHANNEL_ID);
-        } else {
-            builder = new Notification.Builder(this);
-        }
-        builder.setContentTitle("Google Antigravity Link Ativo").setContentText("Conexão Nuvem Google, Mac OS & Android").setSmallIcon(R.drawable.ic_stat_antigravity).setContentIntent(activity).setOngoing(true);
-        return builder.build();
+        Intent launchIntent = new Intent(this, MainActivity.class);
+        launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                this,
+                0,
+                launchIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(this, CHANNEL_ID)
+                : new Notification.Builder(this);
+
+        return builder
+                .setContentTitle(getString(R.string.service_notification_title))
+                .setContentText(getString(R.string.service_notification_desc))
+                .setSmallIcon(R.drawable.ic_stat_antigravity)
+                .setContentIntent(pendingIntent)
+                .setOngoing(true)
+                .build();
     }
 
-    @Override // android.app.Service
-    public void onDestroy() {
-        ConnectivityManager.NetworkCallback networkCallback;
-        super.onDestroy();
+    private void acquireLocks() {
         try {
-            PowerManager.WakeLock wakeLock = this.wakeLock;
-            if (wakeLock != null && wakeLock.isHeld()) {
-                this.wakeLock.release();
+            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            if (pm != null) {
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "AntigravityMobile::PersistentWakeLock");
+                wakeLock.setReferenceCounted(false);
+                wakeLock.acquire(WAKELOCK_TIMEOUT_MS);
             }
-            WifiManager.WifiLock wifiLock = this.wifiLock;
-            if (wifiLock != null && wifiLock.isHeld()) {
-                this.wifiLock.release();
-            }
-            ConnectivityManager connectivityManager = this.connectivityManager;
-            if (connectivityManager != null && (networkCallback = this.networkCallback) != null) {
-                connectivityManager.unregisterNetworkCallback(networkCallback);
+            WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            if (wm != null) {
+                int mode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                        ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                        : WifiManager.WIFI_MODE_FULL_HIGH_PERF;
+                wifiLock = wm.createWifiLock(mode, "AntigravityMobile::PersistentWifiLock");
+                wifiLock.setReferenceCounted(false);
+                wifiLock.acquire();
             }
         } catch (Exception e) {
+            Log.w(TAG, "Falha ao adquirir locks de hardware: " + e.getMessage());
         }
-        Log.i(TAG, "KeepAliveService destruído.");
     }
 
-    @Override // android.app.Service
-    public IBinder onBind(Intent intent) {
-        return null;
+    private void registerNetworkMonitoring() {
+        try {
+            connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (connectivityManager == null) return;
+
+            NetworkRequest request = new NetworkRequest.Builder()
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .build();
+
+            networkCallback = new ConnectivityManager.NetworkCallback() {
+                @Override
+                public void onAvailable(Network network) {
+                    Log.i(TAG, "Rede ativa detectada pelo Sentinel.");
+                    NetworkStateListener listener = networkListener;
+                    if (listener != null) {
+                        listener.onNetworkAvailable();
+                    }
+                }
+
+                @Override
+                public void onLost(Network network) {
+                    Log.w(TAG, "Conexão de rede perdida.");
+                    NetworkStateListener listener = networkListener;
+                    if (listener != null) {
+                        listener.onNetworkLost();
+                    }
+                }
+            };
+            connectivityManager.registerNetworkCallback(request, networkCallback);
+        } catch (Exception e) {
+            Log.e(TAG, "Erro ao registrar NetworkCallback: " + e.getMessage());
+        }
     }
 }
